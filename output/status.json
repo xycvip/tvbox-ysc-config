@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 23:18:41",
+  "updated_at": "2026-12-02 01:04:39",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -94,16 +94,15 @@
       "output_url": "https://szyyds.cn/tv/x.json"
     },
     {
-      "id": "4k",
-      "name": "4K小盒子",
+      "id": "lainisi",
+      "name": "莱妮丝",
       "ok": true,
-      "used_url": "http://xhztv.top/4k.json",
+      "used_url": "https://tv.菜妮丝.top",
       "error": null,
       "source_urls": [
-        "http://xhztv.top/4k.json",
-        "http://xhztv.top/xhz"
+        "https://tv.菜妮丝.top"
       ],
-      "output_url": "http://xhztv.top/4k.json"
+      "output_url": "https://tv.菜妮丝.top"
     },
     {
       "id": "xiaosa",
