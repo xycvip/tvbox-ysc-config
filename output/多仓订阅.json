@@ -1,14 +1,6 @@
 {
   "urls": [
     {
-      "name": "肥猫1",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json"
-    },
-    {
-      "name": "肥猫2",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json"
-    },
-    {
       "name": "饭太硬1",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json"
     },
