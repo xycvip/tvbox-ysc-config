@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 22:08:11",
+  "updated_at": "2026-12-01 23:13:53",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -120,5 +120,6 @@
       ],
       "output_url": "https://9877.kstore.space/sun.json"
     }
-  ]
+  ],
+  "disabled_ids": []
 }
