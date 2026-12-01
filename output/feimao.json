@@ -1,6 +1,5 @@
 {
-  "spider": "https://ss1.eisite.cn/autoupload/f/eja2s/20261102/WU58/0X0/fm261102c.png;md5;6a396033ae45efee57ba789f91d7123e",
-  "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
+  "spider": "http://w.junce.dpdns.org/zy2.png;md5;‎a7d4ca5539460a39346caec03c650475",
   "wallpaper": "https://深色壁纸.xxooo.cf/",
   "logo": "http://w.junce.dpdns.org/fm.gif",
   "sites": [
@@ -37,6 +36,10 @@
       },
       "ext": {
         "categories": [
+          {
+            "name": "肥猫本地包",
+            "url": "https://pan.quark.cn/s/3b4132a01b9e"
+          },
           {
             "name": "Fongmi影视",
             "url": "https://pan.quark.cn/s/7129866d8655"
@@ -78,9 +81,10 @@
       "type": 3,
       "api": "csp_Duopan",
       "filterable": 1,
+      "timeout": 30,
       "ext": {
         "site_urls": [
-          "http://shandian.blog/",
+          "http://sd.sduc.site/",
           "http://sd.sduc.site/"
         ],
         "threadinfo": {
@@ -262,17 +266,6 @@
       "type": 3,
       "api": "csp_Gz360",
       "playerType": 2
-    },
-    {
-      "key": "厂长",
-      "name": "🏭┃厂长┃影视",
-      "type": 3,
-      "playerType": "2",
-      "api": "csp_Czsapp",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://cz01.vip"
     },
     {
       "key": "csp_SP360",
