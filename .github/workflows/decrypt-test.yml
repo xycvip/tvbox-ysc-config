@@ -1,4 +1,4 @@
-name: Offline TVBox Decrypt Test
+name: 影视仓离线解密测试
 
 on:
   workflow_dispatch:
@@ -66,21 +66,22 @@ permissions:
 
 jobs:
   offline-decrypt:
+    name: 离线解密与链接检测
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout
+      - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: 设置 Python 环境
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install local crypto implementation
+      - name: 安装本地解密依赖
         run: python -m pip install --disable-pip-version-check pycryptodome==3.23.0
 
-      - name: Validate TVBoxOS-compatible crypto routines
+      - name: 验证 TVBoxOS 兼容解密算法
         run: |
           python -m py_compile scripts/decrypt_test.py
           python - <<'PY'
@@ -144,12 +145,12 @@ jobs:
           print("SELF_TEST_OK: JSONC, AES ECB/CBC, Crypto.aes padding, RSA private segmented + public decrypt, TVBoxOS marked HEX/AES-CBC")
           PY
 
-      - name: Check every link in config JSON files
+      - name: 检查配置文件中的链接
         run: |
           python -m py_compile scripts/check_config_links.py
           python scripts/check_config_links.py
 
-      - name: Run offline decrypt test
+      - name: 执行离线解密测试
         if: ${{ inputs.source_url != '' || inputs.payload != '' }}
         env:
           SOURCE_URL: ${{ inputs.source_url }}
@@ -174,11 +175,11 @@ jobs:
           fi
           python scripts/decrypt_test.py "${args[@]}"
 
-      - name: Upload decrypt result
+      - name: 上传解密测试结果
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: offline-decrypt-result
+          name: 离线解密测试结果
           path: |
             decrypt-output/
             link-check-output/
