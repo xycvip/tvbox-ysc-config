@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-01 22:05:03",
+  "updated_at": "2026-12-01 22:08:11",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
       "id": "feimao",
       "name": "肥猫",
       "ok": true,
-      "used_url": "http://w.junce.dpdns.org/fm.gif",
+      "used_url": "http://hello.肥猫.net/",
       "error": null,
       "source_urls": [
         "http://hello.肥猫.net/",
         "http://肥猫.net/",
         "http://w.junce.dpdns.org/fm.gif"
       ],
-      "output_url": "http://w.junce.dpdns.org/fm.gif"
+      "output_url": "http://hello.肥猫.net/"
     },
     {
       "id": "fantaiying",

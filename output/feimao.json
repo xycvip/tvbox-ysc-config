@@ -1,5 +1,6 @@
 {
-  "spider": "http://w.junce.dpdns.org/zy2.png;md5;‎a7d4ca5539460a39346caec03c650475",
+  "spider": "https://s1.tuoguanyun.cn/autoupload/f/eja2s/20261201/D629/0X0/pandaQ261201.png;md5;5c98ab9adb1c5ae8aecc03749fc007fb",
+  "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "wallpaper": "https://深色壁纸.xxooo.cf/",
   "logo": "http://w.junce.dpdns.org/fm.gif",
   "sites": [
@@ -266,6 +267,17 @@
       "type": 3,
       "api": "csp_Gz360",
       "playerType": 2
+    },
+    {
+      "key": "厂长",
+      "name": "🏭┃厂长┃影视",
+      "type": 3,
+      "playerType": "2",
+      "api": "csp_Czsapp",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "https://www.4kcz.com"
     },
     {
       "key": "csp_SP360",
