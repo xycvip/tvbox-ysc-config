@@ -458,7 +458,7 @@ def update_readme(status, ok_count, total):
     ]
     for source in status["sources"]:
         if source.get("disabled"):
-            result = "⏸ 已停用"
+            result = "—"
         elif source.get("cached"):
             result = "📦 缓存沿用（本次未抓取成功）"
         elif source.get("ok"):
