@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_FILE = os.path.join(ROOT, "config", "sources.json")
 OUTPUT_DIR = os.path.join(ROOT, "output")
 README_PATH = os.path.join(ROOT, "README.md")
+DISABLED_FILE = os.path.join(ROOT, "config", "disabled_sources.json")
 
 DEFAULT_REPO = "xycvip/tvbox-ysc-config"
 USER_AGENT = "okhttp/3.14.9"
@@ -40,6 +41,16 @@ STATUS_START = "<!-- STATUS_START -->"
 STATUS_END = "<!-- STATUS_END -->"
 ARTIFACTS_START = "<!-- ARTIFACT_LINKS_START -->"
 ARTIFACTS_END = "<!-- ARTIFACT_LINKS_END -->"
+
+
+def load_disabled_ids():
+    """读取持久化停用列表；不存在时视为空列表。"""
+    if not os.path.isfile(DISABLED_FILE):
+        return set()
+    with open(DISABLED_FILE, "r", encoding="utf-8") as file:
+        data = json.load(file)
+    ids = data.get("disabled_ids", []) if isinstance(data, dict) else []
+    return {str(item) for item in ids}
 
 
 def _strip_js_comments(text):
@@ -446,7 +457,9 @@ def update_readme(status, ok_count, total):
         "| --- | --- |",
     ]
     for source in status["sources"]:
-        if source.get("cached"):
+        if source.get("disabled"):
+            result = "⏸ 已停用"
+        elif source.get("cached"):
             result = "📦 缓存沿用（本次未抓取成功）"
         elif source.get("ok"):
             result = "✅ 更新成功"
@@ -455,7 +468,8 @@ def update_readme(status, ok_count, total):
             if len(error) > 100:
                 error = error[:97] + "..."
             result = f"❌ 更新失败：{error}"
-        lines.append(f"| {source['name']} | {result} |")
+        source_label = f"{source['name']}（停用）" if source.get("disabled") else source["name"]
+        lines.append(f"| {source_label} | {result} |")
 
     # 逐条检测所有主/备用地址，并为每条链接显示独立的可用性结果。
     lines.extend([
@@ -466,6 +480,8 @@ def update_readme(status, ok_count, total):
         "",
     ])
     for source in status["sources"]:
+        if source.get("disabled"):
+            continue
         source_urls = source.get("source_urls") or []
         used_url = source.get("used_url")
         # 兼容旧状态数据。
@@ -528,8 +544,11 @@ def update_artifact_links(cfg, repo):
         return
 
     files = [("多仓订阅", "多仓订阅.json"), ("单仓聚合", "单仓聚合.json")]
+    disabled_ids = load_disabled_ids()
     for source in cfg.get("sources", []):
         sid = source.get("id", source.get("name", "未知"))
+        if str(sid) in disabled_ids:
+            continue
         files.append((f"线路 · {source.get('name', sid)}", f"{sid}.json"))
 
     lines = [
@@ -616,6 +635,7 @@ def cleanup_orphan_source_outputs(cfg):
         str(source.get("id", source.get("name", "未知")))
         for source in cfg.get("sources", [])
     }
+    disabled_ids = load_disabled_ids()
     protected_names = {
         "多仓订阅.json",
         "单仓聚合.json",
@@ -633,7 +653,7 @@ def cleanup_orphan_source_outputs(cfg):
         if not os.path.isfile(path):
             continue
         source_id = filename[:-5]
-        if source_id not in configured_ids:
+        if source_id not in configured_ids or source_id in disabled_ids:
             os.remove(path)
             removed.append(filename)
 
@@ -655,7 +675,8 @@ def main():
     repo = (os.environ.get("GITHUB_REPOSITORY")
             or os.environ.get("REPO") or DEFAULT_REPO)
 
-    status = {"updated_at": now_str, "repo": repo, "sources": []}
+    disabled_ids = load_disabled_ids()
+    status = {"updated_at": now_str, "repo": repo, "sources": [], "disabled_ids": sorted(disabled_ids)}
     subscriptions, fetched = [], []
     ok_count = 0
 
@@ -669,6 +690,11 @@ def main():
             # 将主地址和备用地址写入状态，供 README 生成可复制代码框。
             "source_urls": urls,
         }
+        if str(sid) in disabled_ids:
+            entry.update({"disabled": True, "source_urls": [], "error": None})
+            status["sources"].append(entry)
+            print(f"[停用] {name}：跳过抓取和缓存回退")
+            continue
         saved = False
         first_success = None
         phase1_results = []
@@ -769,13 +795,14 @@ def main():
         json.dump(status, file, ensure_ascii=False, indent=2)
 
     total = len(cfg.get("sources", []))
-    write_badge(ok_count, total)
+    active_total = total - len(disabled_ids)
+    write_badge(ok_count, active_total)
 
     print("\n" + "=" * 50)
-    print(f"本次更新：{ok_count}/{total} 个源成功")
+    print(f"本次更新：{ok_count}/{active_total} 个启用源成功（总源数 {total}，停用 {len(disabled_ids)}）")
     print(f"多仓订阅：{sub_path}")
     if ok_count == 0:
-        print("没有任何源更新成功，返回非 0 退出码。")
+        print("没有任何启用源更新成功，返回非 0 退出码。")
         return 1
     return 0
 
@@ -787,8 +814,9 @@ def finalize_link_checks():
     with open(os.path.join(OUTPUT_DIR, "status.json"), "r", encoding="utf-8") as file:
         status = json.load(file)
 
-    total = len(cfg.get("sources", []))
-    ok_count = sum(1 for source in status.get("sources", []) if source.get("ok"))
+    disabled_ids = load_disabled_ids()
+    total = len(cfg.get("sources", [])) - len(disabled_ids)
+    ok_count = sum(1 for source in status.get("sources", []) if source.get("ok") and not source.get("disabled"))
     repo = (os.environ.get("GITHUB_REPOSITORY")
             or os.environ.get("REPO") or DEFAULT_REPO)
 
@@ -796,8 +824,68 @@ def finalize_link_checks():
     update_artifact_links(cfg, repo)
 
 
+def rebuild_from_cache():
+    """只使用现有 output/*.json 重建聚合，不访问任何上游站源。"""
+    with open(CONFIG_FILE, "r", encoding="utf-8") as file:
+        cfg = json.load(file)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    disabled_ids = load_disabled_ids()
+    repo = (os.environ.get("GITHUB_REPOSITORY")
+            or os.environ.get("REPO") or DEFAULT_REPO)
+    tz = datetime.timezone(datetime.timedelta(hours=8))
+    now_str = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+    status = {"updated_at": now_str, "repo": repo, "sources": [],
+              "disabled_ids": sorted(disabled_ids)}
+    fetched, subscriptions = [], []
+
+    for source in cfg.get("sources", []):
+        sid = str(source.get("id", source.get("name", "未知")))
+        name = source.get("name", "未知")
+        if sid in disabled_ids:
+            status["sources"].append({
+                "id": sid, "name": name, "ok": False, "disabled": True,
+                "used_url": None, "error": None, "source_urls": [],
+            })
+            continue
+        cache_path = os.path.join(OUTPUT_DIR, f"{sid}.json")
+        entry = {
+            "id": sid, "name": name, "ok": False, "used_url": "(现有文件)",
+            "error": None, "source_urls": source.get("urls", []),
+        }
+        try:
+            with open(cache_path, "r", encoding="utf-8") as file:
+                data = json.load(file)
+            if not is_valid_tvbox_config(data):
+                raise ValueError("文件不是有效的 TVBox 配置")
+            fetched.append((sid, name, data))
+            subscriptions.extend(build_subscription_entries(name, sid, repo))
+            entry.update({"ok": True, "cached": True})
+            print(f"[保留] {name}：使用现有 output/{sid}.json")
+        except Exception as exc:
+            entry["error"] = f"没有可用的现有输出文件：{exc}"
+            print(f"[缺失] {name}：{entry['error']}")
+        status["sources"].append(entry)
+
+    if not fetched:
+        raise SystemExit("没有可用于聚合的启用源 JSON，已停止，未生成空聚合文件。")
+
+    with open(os.path.join(OUTPUT_DIR, "多仓订阅.json"), "w", encoding="utf-8") as file:
+        json.dump({"urls": subscriptions}, file, ensure_ascii=False, indent=2)
+    merged = merge_configs(fetched)
+    with open(os.path.join(OUTPUT_DIR, "单仓聚合.json"), "w", encoding="utf-8") as file:
+        json.dump(merged, file, ensure_ascii=False, indent=2)
+    with open(os.path.join(OUTPUT_DIR, "status.json"), "w", encoding="utf-8") as file:
+        json.dump(status, file, ensure_ascii=False, indent=2)
+    active_total = len(cfg.get("sources", [])) - len(disabled_ids)
+    write_badge(len(fetched), active_total)
+    print(f"仅用现有文件完成重建：{len(fetched)}/{active_total} 个启用源；未请求上游接口。")
+    return 0
+
+
 if __name__ == "__main__":
     if "--finalize" in sys.argv[1:]:
         finalize_link_checks()
         sys.exit(0)
+    if "--rebuild" in sys.argv[1:]:
+        sys.exit(rebuild_from_cache())
     sys.exit(main())
