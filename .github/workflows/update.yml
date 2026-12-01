@@ -56,43 +56,30 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
 
           path = Path('.github/workflows/update.yml')
-          content = path.read_text(encoding='utf-8')
-          pattern = re.compile(r'(?m)^(\s*-\s*cron:\s*")([^"]+)(")\s*        run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "::notice::没有内容变化，跳过提交"
-          else
-            git commit -m "chore: 自动更新影视仓配置 $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            git push origin main
-            echo "::notice::配置已更新并推送到 main 分支"
-          fi
-)
-          match = pattern.search(content)
-          if not match:
+          lines = path.read_text(encoding='utf-8').splitlines()
+          for index, line in enumerate(lines):
+              if line.strip().startswith('- cron:'):
+                  old_cron = line.split('"', 2)[1]
+                  fields = old_cron.split()
+                  if len(fields) != 5:
+                      raise SystemExit(f'不支持的 cron 格式：{old_cron}')
+                  minute = int(fields[0])
+                  hours = [int(value) for value in fields[1].split(',')]
+                  shifted = [(hour * 60 + minute + 1) % 1440 for hour in hours]
+                  minutes = {value % 60 for value in shifted}
+                  if len(minutes) != 1:
+                      raise SystemExit('推进后各定时点分钟不一致，停止修改')
+                  new_hours = [value // 60 for value in shifted]
+                  new_cron = ' '.join([str(minutes.pop()), ','.join(map(str, new_hours)), *fields[2:]])
+                  lines[index] = line.split('"', 1)[0] + '"' + new_cron + '"'
+                  path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+                  print(f'下一轮定时任务已整体顺延 1 分钟：{old_cron} -> {new_cron}')
+                  break
+          else:
               raise SystemExit('未找到 schedule cron，停止推进定时任务')
-
-          fields = match.group(2).split()
-          if len(fields) != 5:
-              raise SystemExit(f'不支持的 cron 格式：{match.group(2)}')
-
-          minute = int(fields[0])
-          hours = [int(value) for value in fields[1].split(',')]
-          shifted = [(hour * 60 + minute + 1) % (24 * 60) for hour in hours]
-          new_minutes = {value % 60 for value in shifted}
-          if len(new_minutes) != 1:
-              raise SystemExit('推进后各定时点分钟不一致，停止修改')
-          new_hours = [value // 60 for value in shifted]
-          new_cron = ' '.join([str(new_minutes.pop()), ','.join(map(str, new_hours)), *fields[2:]])
-          content = content[:match.start(2)] + new_cron + content[match.end(2):]
-          path.write_text(content, encoding='utf-8')
-          print(f'下一轮定时任务已整体顺延 1 分钟：{match.group(2)} -> {new_cron}')
           PY
-
       - name: Commit and push changes
         run: |
           git config --local user.name "github-actions[bot]"
