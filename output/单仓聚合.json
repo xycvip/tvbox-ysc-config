@@ -4937,7 +4937,7 @@
     },
     {
       "key": "电影天堂",
-      "name": "小马|影视 | 电影天堂",
+      "name": "小马| 电影天堂",
       "type": 1,
       "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -4948,7 +4948,7 @@
     },
     {
       "key": "天涯采集",
-      "name": "小马|影视 | 天涯",
+      "name": "小马| 天涯",
       "type": 1,
       "api": "http://tyyszy.com/api.php/provide/vod",
       "style": {
@@ -4963,7 +4963,7 @@
     },
     {
       "key": "量子",
-      "name": "小马|影视 | 量子[直连]",
+      "name": "小马| 量子[直连]",
       "type": 1,
       "api": "https://cj.lziapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -4997,7 +4997,7 @@
     },
     {
       "key": "非凡",
-      "name": "小马|影视 | 非凡[直连]",
+      "name": "小马| 非凡[直连]",
       "type": 1,
       "api": "http://ffzy.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -5031,7 +5031,7 @@
     },
     {
       "key": "索尼",
-      "name": "小马|影视 | 索尼[直连]",
+      "name": "小马| 索尼[直连]",
       "type": 0,
       "api": "https://suoniapi.com/api.php/provide/vod/at/xml/",
       "searchable": 1,
@@ -5066,7 +5066,7 @@
     },
     {
       "key": "极速资源",
-      "name": "小马|影视 | 极速[直连]",
+      "name": "小马| 极速[直连]",
       "type": 1,
       "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -5109,7 +5109,7 @@
     },
     {
       "key": "建安采集",
-      "name": "小马|影视 | 建安",
+      "name": "小马| 建安",
       "type": 1,
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "style": {
@@ -5124,7 +5124,7 @@
     },
     {
       "key": "率率",
-      "name": "小马|影视 | 率率[直连]",
+      "name": "小马| 率率[直连]",
       "type": 1,
       "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -5178,7 +5178,7 @@
     },
     {
       "key": "暴風",
-      "name": "小马|影视 | 暴風[直连]",
+      "name": "小马| 暴風[直连]",
       "type": 1,
       "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -5228,7 +5228,7 @@
     },
     {
       "key": "huban",
-      "name": "小马|弹幕|小窗",
+      "name": "小马|小窗",
       "type": 3,
       "jar": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar",
       "api": "csp_Huban"

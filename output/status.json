@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 10:37:58",
+  "updated_at": "2026-12-02 12:22:56",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -25,6 +25,7 @@
         "http://fty.333232.xyz/tv",
         "http://www.饭太硬.art/tv"
       ],
+      "jar_base_url": "http://www.饭太硬.net/tv",
       "output_url": "http://www.饭太硬.net/tv"
     },
     {
@@ -41,6 +42,7 @@
         "https://9280.kstore.space/aiwex.json",
         "http://tvbox.王二小放牛娃.top"
       ],
+      "jar_base_url": "https://d.kstore.dev/download/9280/wex.json",
       "output_url": "https://d.kstore.dev/download/9280/wex.json"
     },
     {
@@ -56,6 +58,7 @@
         "http://www.y456y.com",
         "http://fish.y456y.com"
       ],
+      "jar_base_url": "http://我不是.摸鱼儿.top",
       "output_url": "http://我不是.摸鱼儿.top"
     },
     {
@@ -69,6 +72,7 @@
         "https://9763.kstore.vip/aowu.json",
         "http://itv666.cc/aowu/config.webp"
       ],
+      "jar_base_url": "http://www.英格里希嗷呜.top/tv",
       "output_url": "http://www.英格里希嗷呜.top/tv"
     },
     {
@@ -80,6 +84,7 @@
       "source_urls": [
         "http://宝盒接口.top"
       ],
+      "jar_base_url": "http://宝盒接口.top",
       "output_url": "http://宝盒接口.top"
     },
     {
@@ -91,6 +96,7 @@
       "source_urls": [
         "https://szyyds.cn/tv/x.json"
       ],
+      "jar_base_url": "https://szyyds.cn/tv/x.json",
       "output_url": "https://szyyds.cn/tv/x.json"
     },
     {
@@ -102,6 +108,7 @@
       "source_urls": [
         "https://tv.菜妮丝.top"
       ],
+      "jar_base_url": "https://tv.菜妮丝.top",
       "output_url": "https://tv.菜妮丝.top"
     },
     {
@@ -113,6 +120,7 @@
       "source_urls": [
         "https://9877.kstore.space/sun.json"
       ],
+      "jar_base_url": "https://9877.kstore.space/sun.json",
       "output_url": "https://9877.kstore.space/sun.json"
     }
   ],
