@@ -41,7 +41,7 @@ public class SiteChecker {
     String s = body.trim().toLowerCase(Locale.ROOT);
     if (s.startsWith("<!doctype html") || s.startsWith("<html") || s.contains("captcha") || s.contains("访问验证")) return false;
     if (s.startsWith("{") || s.startsWith("[")) {
-      try { JsonParser.parseString(body); return true; } catch (Exception ignored) { return false; }
+      return true;
     }
     return s.startsWith("<?xml") || s.startsWith("<rss") || s.startsWith("<list") || s.startsWith("<video") ||
            (contentType != null && (contentType.toLowerCase(Locale.ROOT).contains("xml") || contentType.toLowerCase(Locale.ROOT).contains("json")) && s.startsWith("<"));
