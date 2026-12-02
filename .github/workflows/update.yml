@@ -58,7 +58,7 @@ jobs:
           import json
           from pathlib import Path
           cfg = json.loads(Path("config/sources.json").read_text(encoding="utf-8"))
-          print("\\n当前站源序号（以此文件为唯一依据）：")
+          print("当前站源序号（以此文件为唯一依据）：")
           for number, source in enumerate(cfg.get("sources", []), 1):
               print(f"{number}. {source.get('name', '未命名')} | {source.get('id', '无ID')}")
           PY
