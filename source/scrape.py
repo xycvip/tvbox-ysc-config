@@ -143,7 +143,7 @@ def build_readme(data, checked_at):
         "", "---", "",
         "<div align=\"center\">持续更新 · 真实检测 · 只保留有效线路</div>", ""
     ])
-    return "\\n".join(output)
+    return "\n".join(output)
 def main():
     response = requests.get(LIST_URL, headers=HEADERS, timeout=(15, 45))
     response.raise_for_status()
