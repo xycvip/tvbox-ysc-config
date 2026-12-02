@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source/api.json source/status.json README.md
+          git add source/api.json source/status.json source/README.md
           if git diff --cached --quiet; then
             echo "站源信息没有变化"
             exit 0
