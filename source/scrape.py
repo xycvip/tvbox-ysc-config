@@ -67,22 +67,36 @@ def main():
         display_name = short_name(brand)
         if not display_name:
             continue
-        item = merged.setdefault(display_name, {"id": make_id(display_name), "name": display_name, "urls": []})
+        item = merged.setdefault(display_name, {
+            "id": make_id(display_name),
+            "name": display_name,
+            "urls": [],
+            "primary_urls": [],
+        })
         if url not in item["urls"]:
             item["urls"].append(url)
+        if full_name.endswith(("主", "主站")) and url not in item["primary_urls"]:
+            item["primary_urls"].append(url)
 
-    # 同名项目/重复线路去重；仅保留用户指定的三个字段。
+    # 主线路排在 urls 首位，后面依次放备用线路；所有地址去重。
     result = []
     seen_ids = {}
     for item in merged.values():
+        ordered_urls = item["primary_urls"] + [
+            url for url in item["urls"] if url not in item["primary_urls"]
+        ]
         if item["id"] in seen_ids:
             target = seen_ids[item["id"]]
-            for url in item["urls"]:
+            for url in ordered_urls:
                 if url not in target["urls"]:
                     target["urls"].append(url)
             continue
-        seen_ids[item["id"]] = item
-        result.append({"id": item["id"], "name": item["name"], "urls": item["urls"]})
+        seen_ids[item["id"]] = {
+            "id": item["id"],
+            "name": item["name"],
+            "urls": ordered_urls,
+        }
+        result.append(seen_ids[item["id"]])
 
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"原始线路：{len(rows)}")
