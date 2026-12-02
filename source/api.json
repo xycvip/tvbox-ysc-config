@@ -6,8 +6,7 @@
       "http://www.饭太硬.cc/tv",
       "http://www.饭太硬.net/tv",
       "http://fty.888484.xyz/tv",
-      "http://fty.333232.xyz/tv",
-      "http://www.饭太硬.art/tv"
+      "http://fty.333232.xyz/tv"
     ]
   },
   {
@@ -210,13 +209,6 @@
     "name": "月光",
     "urls": [
       "https://3043.kstore.space/bhvip/bh/bh.json"
-    ]
-  },
-  {
-    "id": "nianxin",
-    "name": "念心",
-    "urls": [
-      "https://pz.nxpz.xyz/tvbox/nx.json"
     ]
   },
   {
