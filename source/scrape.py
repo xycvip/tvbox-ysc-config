@@ -138,10 +138,10 @@ def build_readme(data, checked_at):
         for i, item in enumerate(top_three)
     ) if top_three else "暂无可推荐站源"
 
-    return "\\n".join([
+    return "\n".join([
         "# ✨ 江江 · 影视站源精选看板",
         "",
-        "<div align=\\"center\\">",
+        "<div align=\"center\">",
         "",
         "**好源常新，好线路常快。**",
         "",
@@ -177,7 +177,7 @@ def build_readme(data, checked_at):
         "",
         "---",
         "",
-        "<div align=\\"center\\">",
+        "<div align=\"center\">",
         "",
         "**持续更新 · 优选线路 · 畅快观影**",
         "",
