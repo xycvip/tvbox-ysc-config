@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: jiangjiang-source-scrape
+  cancel-in-progress: true
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -38,7 +42,17 @@ jobs:
           git add source/api.json
           if git diff --cached --quiet; then
             echo "api.json 无变化"
-          else
-            git commit -m "更新江江中文单仓接口"
-            git push
+            exit 0
           fi
+          git commit -m "更新江江中文单仓接口"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 2
+          done
+          echo "连续推送失败，请检查是否有其他工作流同时更新 main"
+          exit 1
