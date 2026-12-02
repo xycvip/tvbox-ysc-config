@@ -4,144 +4,366 @@
 
 **好源常新，好线路常快。**
 
-汇集优质影视站源，只收录本次检测能够正常连接的线路。
+以站源为单位精选排序，每个站源只上榜一次；线路详情收纳在站源下方。
 
 </div>
 
-![站源数量](https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E7%AB%99%E6%BA%90-46-blue?style=for-the-badge)  ![线路总数](https://img.shields.io/badge/%E7%BA%BF%E8%B7%AF%E6%80%BB%E6%95%B0-64-informational?style=for-the-badge)  ![线路可用率](https://img.shields.io/badge/%E7%BA%BF%E8%B7%AF%E5%8F%AF%E7%94%A8%E7%8E%87-100%25-brightgreen?style=for-the-badge)  ![北京时间](https://img.shields.io/badge/%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4-2026%2D12%2D02%2013%3A24%3A35-blueviolet?style=for-the-badge)  ![最快响应](https://img.shields.io/badge/%E6%9C%80%E5%BF%AB%E5%93%8D%E5%BA%94-38%20ms-success?style=for-the-badge)
+![站源数量](https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E7%AB%99%E6%BA%90-46-blue?style=for-the-badge)  ![线路总数](https://img.shields.io/badge/%E5%8F%AF%E7%94%A8%E7%BA%BF%E8%B7%AF-64-informational?style=for-the-badge)  ![可用率](https://img.shields.io/badge/%E7%BA%BF%E8%B7%AF%E5%8F%AF%E7%94%A8%E7%8E%87-100%25-brightgreen?style=for-the-badge)  ![更新时间](https://img.shields.io/badge/%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4-2026%2D12%2D02%2013%3A24%3A35-blueviolet?style=for-the-badge)  ![最快响应](https://img.shields.io/badge/%E6%9C%80%E5%BF%AB%E5%93%8D%E5%BA%94-38%20ms-success?style=for-the-badge)
 
 > 🕒 **最近检测：** 2026-12-02 13:24:35（北京时间）
-> 🚀 **最快线路：** 38 ms　 ·　 📈 **平均响应：** 524 ms　 ·　 🛟 **备用线路：** 18 条
+> 🚀 **最快响应：** 38 ms　 ·　 📈 **平均响应：** 524 ms　 ·　 🛟 **备用线路：** 18 条
 
-## 📊 一眼看全局
+## 📊 今日站源概况
 
-| 收录站源 | 线路总数 | 当前可用 | 已过滤失效 | 线路可用率 | 有备用线路的站源 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| **46** | **64** | **64** | **3** | **100%** | **7** |
+| 精选站源 | 可用线路 | 备用线路 | 线路可用率 | 多线路站源 |
+|:---:|:---:|:---:|:---:|:---:|
+| **46** | **64** | **18** | **100%** | **7** |
 
-## 🏆 站源综合排行榜
+## 🏆 站源精选排行榜
 
-按当前可用线路的最快响应和平均响应排序。
+> 本次前三名：**🥇 雷蒙** · 38 ms　　**🥈 分享** · 42 ms　　**🥉 雷霆** · 45 ms
 
-| 排名 | 站源 | 可用线路 | 最快响应 | 平均响应 | 推荐线路 |
-|:---:|:---|:---:|---:|---:|:---|
-| 1 | **雷蒙** | 1 | 38 ms | 38 ms | [最快线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json) |
-| 2 | **分享** | 1 | 42 ms | 42 ms | [最快线路](https://raw.githubusercontent.com/maoystv/6/main/000.json) |
-| 3 | **雷霆** | 1 | 45 ms | 45 ms | [最快线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json) |
-| 4 | **香雅情** | 1 | 46 ms | 46 ms | [最快线路](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json) |
-| 5 | **七夏** | 1 | 54 ms | 54 ms | [最快线路](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json) |
-| 6 | **胜寒** | 1 | 60 ms | 60 ms | [最快线路](https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json) |
-| 7 | **南风** | 1 | 65 ms | 65 ms | [最快线路](https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json) |
-| 8 | **道长** | 1 | 67 ms | 67 ms | [最快线路](https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json) |
-| 9 | **荷城** | 1 | 68 ms | 68 ms | [最快线路](https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json) |
-| 10 | **高天** | 1 | 72 ms | 72 ms | [最快线路](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json) |
-| 11 | **爱在** | 1 | 72 ms | 72 ms | [最快线路](https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json) |
-| 12 | **龙门** | 1 | 73 ms | 73 ms | [最快线路](https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json) |
-| 13 | **黄金** | 1 | 77 ms | 77 ms | [最快线路](https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json) |
-| 14 | **多多** | 1 | 80 ms | 80 ms | [最快线路](https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json) |
-| 15 | **鸟叔** | 1 | 84 ms | 84 ms | [最快线路](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json) |
-| 16 | **宝盒** | 3 | 85 ms | 668 ms | [最快线路](https://raw.githubusercontent.com/guot55/yg/main/box原.json) |
-| 17 | **蜗牛** | 1 | 105 ms | 105 ms | [最快线路](https://tv.蜗牛.top/svip) |
-| 18 | **老刘** | 1 | 121 ms | 121 ms | [最快线路](https://raw.liucn.cc/box/m.json) |
-| 19 | **小盒子** | 1 | 136 ms | 136 ms | [最快线路](http://xhztv.top/4k.json) |
-| 20 | **牛二** | 7 | 217 ms | 396 ms | [最快线路](https://9280.kstore.vip/newwex.json) |
-| 21 | **月光** | 1 | 230 ms | 230 ms | [最快线路](https://3043.kstore.space/bhvip/bh/bh.json) |
-| 22 | **多咪** | 1 | 238 ms | 238 ms | [最快线路](https://d.kstore.dev/download/4071/api/api.json) |
-| 23 | **南博兔** | 1 | 268 ms | 268 ms | [最快线路](http://woniu.ccccocccc.cc/nbt.txt) |
-| 24 | **花花** | 1 | 290 ms | 290 ms | [最快线路](https://d.kstore.dev/download/12020/t4.json) |
-| 25 | **小盒** | 1 | 303 ms | 303 ms | [最快线路](http://xhztv.top/xhz) |
-| 26 | **菜妮丝** | 1 | 326 ms | 326 ms | [最快线路](https://tv.菜妮丝.top) |
-| 27 | **肥猫** | 3 | 345 ms | 607 ms | [最快线路](http://肥猫.net) |
-| 28 | **饭太硬** | 5 | 373 ms | 500 ms | [最快线路](http://www.饭太硬.cc/tv) |
-| 29 | **天神** | 1 | 434 ms | 434 ms | [最快线路](https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json) |
-| 30 | **坤哥** | 1 | 450 ms | 450 ms | [最快线路](https://jihulab.com/kgsp/tv/raw/box/666.json) |
-| 31 | **小哥哥** | 1 | 467 ms | 467 ms | [最快线路](http://47.96.82.41:5188) |
-| 32 | **教育** | 2 | 498 ms | 589 ms | [最快线路](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json) |
-| 33 | **环宇轩** | 1 | 505 ms | 505 ms | [最快线路](http://cnmb.cc.cd/jk/xnf.json) |
-| 34 | **少儿** | 1 | 505 ms | 505 ms | [最快线路](https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer) |
-| 35 | **优质** | 1 | 515 ms | 515 ms | [最快线路](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json) |
-| 36 | **夏夏** | 1 | 524 ms | 524 ms | [最快线路](https://11405.kstore.space/xiaye/qk4k.json) |
-| 37 | **盒子迷** | 1 | 550 ms | 550 ms | [最快线路](https://盒子迷.top/禁止贩卖) |
-| 38 | **真心** | 1 | 580 ms | 580 ms | [最快线路](https://www.252035.xyz/z/FongMi.json) |
-| 39 | **王二小** | 3 | 746 ms | 748 ms | [最快线路](https://9280.kstore.vip/newwex.json) |
-| 40 | **动漫城** | 1 | 814 ms | 814 ms | [最快线路](https://www.yingm.cc/dm/dm.json) |
-| 41 | **绿茶** | 1 | 912 ms | 912 ms | [最快线路](http://550.3vcn.work/cbh.json) |
-| 42 | **金鹰** | 1 | 972 ms | 972 ms | [最快线路](http://550.3vcn.work/wdjyys.json) |
-| 43 | **挺好** | 2 | 1191 ms | 1275 ms | [最快线路](https://ztha.top/TVBox/thdjk.json) |
-| 44 | **茄子库** | 1 | 2297 ms | 2297 ms | [最快线路](https://700sjro44343.vicp.fun/eggp/qzku/tv.json) |
-| 45 | **小虎斑** | 1 | 2731 ms | 2731 ms | [最快线路](http://hb.小虎斑.site:25252/仅供测试) |
-| 46 | **音乐** | 1 | 3233 ms | 3233 ms | [最快线路](http://mzrjk.top/听歌) |
+排名以站源为单位：优先比较站源线路可用率，再比较最快响应、平均响应；线路数量仅作辅助参考。同一站源不会重复占榜。
 
-## ⚡ 全部线路速度榜
+<details>
+<summary>🥇　<strong>雷蒙</strong>　·　最快 38 ms　·　平均 38 ms　·　1/1 条可用</summary>
 
-只展示检测成功的线路；无法连接的地址已从订阅和榜单中剔除。
+- **主线路** · 🟢 38 ms · [打开线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
 
-| 排名 | 站源 | 线路类型 | 地址 | 响应时间 | 当前状态 |
-|:---:|:---|:---:|:---|---:|:---|
-| 🏅 1 | 雷蒙 | 主线路 | [打开线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json) | **38 ms** | 🟢 可用 |
-| 🏅 2 | 分享 | 主线路 | [打开线路](https://raw.githubusercontent.com/maoystv/6/main/000.json) | **42 ms** | 🟢 可用 |
-| 🏅 3 | 雷霆 | 主线路 | [打开线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json) | **45 ms** | 🟢 可用 |
-| 🏅 4 | 香雅情 | 主线路 | [打开线路](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json) | **46 ms** | 🟢 可用 |
-| 🏅 5 | 七夏 | 主线路 | [打开线路](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json) | **54 ms** | 🟢 可用 |
-| 🏅 6 | 胜寒 | 主线路 | [打开线路](https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json) | **60 ms** | 🟢 可用 |
-| 🏅 7 | 南风 | 主线路 | [打开线路](https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json) | **65 ms** | 🟢 可用 |
-| 🏅 8 | 道长 | 主线路 | [打开线路](https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json) | **67 ms** | 🟢 可用 |
-| 🏅 9 | 荷城 | 主线路 | [打开线路](https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json) | **68 ms** | 🟢 可用 |
-| 🏅 10 | 高天 | 主线路 | [打开线路](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json) | **72 ms** | 🟢 可用 |
-| 🏅 11 | 爱在 | 主线路 | [打开线路](https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json) | **72 ms** | 🟢 可用 |
-| 🏅 12 | 龙门 | 主线路 | [打开线路](https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json) | **73 ms** | 🟢 可用 |
-| 🏅 13 | 黄金 | 主线路 | [打开线路](https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json) | **77 ms** | 🟢 可用 |
-| 🏅 14 | 多多 | 主线路 | [打开线路](https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json) | **80 ms** | 🟢 可用 |
-| 🏅 15 | 鸟叔 | 主线路 | [打开线路](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json) | **84 ms** | 🟢 可用 |
-| 🏅 16 | 宝盒 | 备用 2 | [打开线路](https://raw.githubusercontent.com/guot55/yg/main/box原.json) | **85 ms** | 🟢 可用 |
-| 🏅 17 | 蜗牛 | 主线路 | [打开线路](https://tv.蜗牛.top/svip) | **105 ms** | 🟢 可用 |
-| 🏅 18 | 老刘 | 主线路 | [打开线路](https://raw.liucn.cc/box/m.json) | **121 ms** | 🟢 可用 |
-| 🏅 19 | 小盒子 | 主线路 | [打开线路](http://xhztv.top/4k.json) | **136 ms** | 🟢 可用 |
-| 🏅 20 | 牛二 | 备用 3 | [打开线路](https://9280.kstore.vip/newwex.json) | **217 ms** | 🟢 可用 |
-| 🏅 21 | 牛二 | 备用 6 | [打开线路](https://9280.kstore.vip/wex.json) | **224 ms** | 🟢 可用 |
-| 🏅 22 | 月光 | 主线路 | [打开线路](https://3043.kstore.space/bhvip/bh/bh.json) | **230 ms** | 🟢 可用 |
-| 🏅 23 | 多咪 | 主线路 | [打开线路](https://d.kstore.dev/download/4071/api/api.json) | **238 ms** | 🟢 可用 |
-| 🏅 24 | 南博兔 | 主线路 | [打开线路](http://woniu.ccccocccc.cc/nbt.txt) | **268 ms** | 🟢 可用 |
-| 🏅 25 | 花花 | 主线路 | [打开线路](https://d.kstore.dev/download/12020/t4.json) | **290 ms** | 🟢 可用 |
-| 🏅 26 | 小盒 | 主线路 | [打开线路](http://xhztv.top/xhz) | **303 ms** | 🟢 可用 |
-| 🏅 27 | 菜妮丝 | 主线路 | [打开线路](https://tv.菜妮丝.top) | **326 ms** | 🟢 可用 |
-| 🏅 28 | 牛二 | 备用 2 | [打开线路](http://new.999888987.xyz) | **341 ms** | 🟢 可用 |
-| 🏅 29 | 肥猫 | 备用 2 | [打开线路](http://肥猫.net) | **345 ms** | 🟢 可用 |
-| 🏅 30 | 牛二 | 主线路 | [打开线路](http://new.王二小放牛娃.top) | **352 ms** | 🟢 可用 |
-| 🏅 31 | 牛二 | 备用 1 | [打开线路](http://new.999888123.xyz) | **355 ms** | 🟢 可用 |
-| 🏅 32 | 牛二 | 备用 5 | [打开线路](http://tv.999888123.xyz/) | **363 ms** | 🟢 可用 |
-| 🏅 33 | 肥猫 | 主线路 | [打开线路](http://肥猫.net/tv) | **365 ms** | 🟢 可用 |
-| 🏅 34 | 饭太硬 | 主线路 | [打开线路](http://www.饭太硬.cc/tv) | **373 ms** | 🟢 可用 |
-| 🏅 35 | 饭太硬 | 备用 2 | [打开线路](http://fty.888484.xyz/tv) | **379 ms** | 🟢 可用 |
-| 🏅 36 | 饭太硬 | 备用 3 | [打开线路](http://fty.333232.xyz/tv) | **425 ms** | 🟢 可用 |
-| 🏅 37 | 天神 | 主线路 | [打开线路](https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json) | **434 ms** | 🟢 可用 |
-| 🏅 38 | 坤哥 | 主线路 | [打开线路](https://jihulab.com/kgsp/tv/raw/box/666.json) | **450 ms** | 🟢 可用 |
-| 🏅 39 | 小哥哥 | 主线路 | [打开线路](http://47.96.82.41:5188) | **467 ms** | 🟢 可用 |
-| 🏅 40 | 饭太硬 | 备用 1 | [打开线路](http://www.饭太硬.net/tv) | **485 ms** | 🟢 可用 |
-| 🏅 41 | 教育 | 备用 1 | [打开线路](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json) | **498 ms** | 🟢 可用 |
-| 🏅 42 | 环宇轩 | 主线路 | [打开线路](http://cnmb.cc.cd/jk/xnf.json) | **505 ms** | 🟢 可用 |
-| 🏅 43 | 少儿 | 主线路 | [打开线路](https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer) | **505 ms** | 🟢 可用 |
-| 🏅 44 | 优质 | 主线路 | [打开线路](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json) | **515 ms** | 🟢 可用 |
-| 🏅 45 | 夏夏 | 主线路 | [打开线路](https://11405.kstore.space/xiaye/qk4k.json) | **524 ms** | 🟢 可用 |
-| 🏅 46 | 盒子迷 | 主线路 | [打开线路](https://盒子迷.top/禁止贩卖) | **550 ms** | 🟢 可用 |
-| 🏅 47 | 真心 | 主线路 | [打开线路](https://www.252035.xyz/z/FongMi.json) | **580 ms** | 🟢 可用 |
-| 🏅 48 | 教育 | 主线路 | [打开线路](http://box.nihaohezi.com/app/hzjy.json) | **679 ms** | 🟢 可用 |
-| 🏅 49 | 王二小 | 备用 1 | [打开线路](https://9280.kstore.vip/newwex.json) | **746 ms** | 🟢 可用 |
-| 🏅 50 | 王二小 | 主线路 | [打开线路](https://9280.kstore.space/newwex.json) | **749 ms** | 🟢 可用 |
-| 🏅 51 | 王二小 | 备用 2 | [打开线路](https://9280.kstore.space/wex.json) | **749 ms** | 🟢 可用 |
-| 🏅 52 | 宝盒 | 备用 1 | [打开线路](https://3043.kstore.space/bhvip/bh/bh2.json) | **768 ms** | 🟢 可用 |
-| 🏅 53 | 动漫城 | 主线路 | [打开线路](https://www.yingm.cc/dm/dm.json) | **814 ms** | 🟢 可用 |
-| 🏅 54 | 饭太硬 | 备用 4 | [打开线路](http://www.饭太硬.art/tv) | **840 ms** | 🟢 可用 |
-| 🏅 55 | 绿茶 | 主线路 | [打开线路](http://550.3vcn.work/cbh.json) | **912 ms** | 🟢 可用 |
-| 🏅 56 | 牛二 | 备用 4 | [打开线路](http://tvbox.xn--4kq62z5rby2qupq9ub.top) | **918 ms** | 🟢 可用 |
-| 🏅 57 | 金鹰 | 主线路 | [打开线路](http://550.3vcn.work/wdjyys.json) | **972 ms** | 🟢 可用 |
-| 🏅 58 | 肥猫 | 备用 1 | [打开线路](http://hello.肥猫.net) | **1112 ms** | 🟢 可用 |
-| 🏅 59 | 宝盒 | 主线路 | [打开线路](http://宝盒接口.top) | **1150 ms** | 🟢 可用 |
-| 🏅 60 | 挺好 | 主线路 | [打开线路](https://ztha.top/TVBox/thdjk.json) | **1191 ms** | 🟢 可用 |
-| 🏅 61 | 挺好 | 备用 1 | [打开线路](http://ztha.top/TVBox/GYCK.json) | **1359 ms** | 🟢 可用 |
-| 🏅 62 | 茄子库 | 主线路 | [打开线路](https://700sjro44343.vicp.fun/eggp/qzku/tv.json) | **2297 ms** | 🟢 可用 |
-| 🏅 63 | 小虎斑 | 主线路 | [打开线路](http://hb.小虎斑.site:25252/仅供测试) | **2731 ms** | 🟢 可用 |
-| 🏅 64 | 音乐 | 主线路 | [打开线路](http://mzrjk.top/听歌) | **3233 ms** | 🟢 可用 |
+</details>
+
+<details>
+<summary>🥈　<strong>分享</strong>　·　最快 42 ms　·　平均 42 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 42 ms · [打开线路](https://raw.githubusercontent.com/maoystv/6/main/000.json)
+
+</details>
+
+<details>
+<summary>🥉　<strong>雷霆</strong>　·　最快 45 ms　·　平均 45 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 45 ms · [打开线路](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
+
+</details>
+
+<details>
+<summary>04　<strong>香雅情</strong>　·　最快 46 ms　·　平均 46 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 46 ms · [打开线路](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json)
+
+</details>
+
+<details>
+<summary>05　<strong>七夏</strong>　·　最快 54 ms　·　平均 54 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 54 ms · [打开线路](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json)
+
+</details>
+
+<details>
+<summary>06　<strong>胜寒</strong>　·　最快 60 ms　·　平均 60 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 60 ms · [打开线路](https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json)
+
+</details>
+
+<details>
+<summary>07　<strong>南风</strong>　·　最快 65 ms　·　平均 65 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 65 ms · [打开线路](https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json)
+
+</details>
+
+<details>
+<summary>08　<strong>道长</strong>　·　最快 67 ms　·　平均 67 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 67 ms · [打开线路](https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json)
+
+</details>
+
+<details>
+<summary>09　<strong>荷城</strong>　·　最快 68 ms　·　平均 68 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 68 ms · [打开线路](https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json)
+
+</details>
+
+<details>
+<summary>10　<strong>爱在</strong>　·　最快 72 ms　·　平均 72 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 72 ms · [打开线路](https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json)
+
+</details>
+
+<details>
+<summary>11　<strong>高天</strong>　·　最快 72 ms　·　平均 72 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 72 ms · [打开线路](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json)
+
+</details>
+
+<details>
+<summary>12　<strong>龙门</strong>　·　最快 73 ms　·　平均 73 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 73 ms · [打开线路](https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json)
+
+</details>
+
+<details>
+<summary>13　<strong>黄金</strong>　·　最快 77 ms　·　平均 77 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 77 ms · [打开线路](https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json)
+
+</details>
+
+<details>
+<summary>14　<strong>多多</strong>　·　最快 80 ms　·　平均 80 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 80 ms · [打开线路](https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json)
+
+</details>
+
+<details>
+<summary>15　<strong>鸟叔</strong>　·　最快 84 ms　·　平均 84 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 84 ms · [打开线路](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json)
+
+</details>
+
+<details>
+<summary>16　<strong>宝盒</strong>　·　最快 85 ms　·　平均 668 ms　·　3/3 条可用</summary>
+
+- **主线路** · 🟢 1150 ms · [打开线路](http://宝盒接口.top)
+- **备用线路 1** · 🟢 768 ms · [打开线路](https://3043.kstore.space/bhvip/bh/bh2.json)
+- **备用线路 2** · 🟢 85 ms · [打开线路](https://raw.githubusercontent.com/guot55/yg/main/box原.json)
+
+</details>
+
+<details>
+<summary>17　<strong>蜗牛</strong>　·　最快 105 ms　·　平均 105 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 105 ms · [打开线路](https://tv.蜗牛.top/svip)
+
+</details>
+
+<details>
+<summary>18　<strong>老刘</strong>　·　最快 121 ms　·　平均 121 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 121 ms · [打开线路](https://raw.liucn.cc/box/m.json)
+
+</details>
+
+<details>
+<summary>19　<strong>小盒子</strong>　·　最快 136 ms　·　平均 136 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 136 ms · [打开线路](http://xhztv.top/4k.json)
+
+</details>
+
+<details>
+<summary>20　<strong>牛二</strong>　·　最快 217 ms　·　平均 396 ms　·　7/7 条可用</summary>
+
+- **主线路** · 🟢 352 ms · [打开线路](http://new.王二小放牛娃.top)
+- **备用线路 1** · 🟢 355 ms · [打开线路](http://new.999888123.xyz)
+- **备用线路 2** · 🟢 341 ms · [打开线路](http://new.999888987.xyz)
+- **备用线路 3** · 🟢 217 ms · [打开线路](https://9280.kstore.vip/newwex.json)
+- **备用线路 4** · 🟢 918 ms · [打开线路](http://tvbox.xn--4kq62z5rby2qupq9ub.top)
+- **备用线路 5** · 🟢 363 ms · [打开线路](http://tv.999888123.xyz/)
+- **备用线路 6** · 🟢 224 ms · [打开线路](https://9280.kstore.vip/wex.json)
+
+</details>
+
+<details>
+<summary>21　<strong>月光</strong>　·　最快 230 ms　·　平均 230 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 230 ms · [打开线路](https://3043.kstore.space/bhvip/bh/bh.json)
+
+</details>
+
+<details>
+<summary>22　<strong>多咪</strong>　·　最快 238 ms　·　平均 238 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 238 ms · [打开线路](https://d.kstore.dev/download/4071/api/api.json)
+
+</details>
+
+<details>
+<summary>23　<strong>南博兔</strong>　·　最快 268 ms　·　平均 268 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 268 ms · [打开线路](http://woniu.ccccocccc.cc/nbt.txt)
+
+</details>
+
+<details>
+<summary>24　<strong>花花</strong>　·　最快 290 ms　·　平均 290 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 290 ms · [打开线路](https://d.kstore.dev/download/12020/t4.json)
+
+</details>
+
+<details>
+<summary>25　<strong>小盒</strong>　·　最快 303 ms　·　平均 303 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 303 ms · [打开线路](http://xhztv.top/xhz)
+
+</details>
+
+<details>
+<summary>26　<strong>菜妮丝</strong>　·　最快 326 ms　·　平均 326 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 326 ms · [打开线路](https://tv.菜妮丝.top)
+
+</details>
+
+<details>
+<summary>27　<strong>肥猫</strong>　·　最快 345 ms　·　平均 607 ms　·　3/3 条可用</summary>
+
+- **主线路** · 🟢 365 ms · [打开线路](http://肥猫.net/tv)
+- **备用线路 1** · 🟢 1112 ms · [打开线路](http://hello.肥猫.net)
+- **备用线路 2** · 🟢 345 ms · [打开线路](http://肥猫.net)
+
+</details>
+
+<details>
+<summary>28　<strong>饭太硬</strong>　·　最快 373 ms　·　平均 500 ms　·　5/5 条可用</summary>
+
+- **主线路** · 🟢 373 ms · [打开线路](http://www.饭太硬.cc/tv)
+- **备用线路 1** · 🟢 485 ms · [打开线路](http://www.饭太硬.net/tv)
+- **备用线路 2** · 🟢 379 ms · [打开线路](http://fty.888484.xyz/tv)
+- **备用线路 3** · 🟢 425 ms · [打开线路](http://fty.333232.xyz/tv)
+- **备用线路 4** · 🟢 840 ms · [打开线路](http://www.饭太硬.art/tv)
+
+</details>
+
+<details>
+<summary>29　<strong>天神</strong>　·　最快 434 ms　·　平均 434 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 434 ms · [打开线路](https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json)
+
+</details>
+
+<details>
+<summary>30　<strong>坤哥</strong>　·　最快 450 ms　·　平均 450 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 450 ms · [打开线路](https://jihulab.com/kgsp/tv/raw/box/666.json)
+
+</details>
+
+<details>
+<summary>31　<strong>小哥哥</strong>　·　最快 467 ms　·　平均 467 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 467 ms · [打开线路](http://47.96.82.41:5188)
+
+</details>
+
+<details>
+<summary>32　<strong>教育</strong>　·　最快 498 ms　·　平均 589 ms　·　2/2 条可用</summary>
+
+- **主线路** · 🟢 679 ms · [打开线路](http://box.nihaohezi.com/app/hzjy.json)
+- **备用线路 1** · 🟢 498 ms · [打开线路](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json)
+
+</details>
+
+<details>
+<summary>33　<strong>环宇轩</strong>　·　最快 505 ms　·　平均 505 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 505 ms · [打开线路](http://cnmb.cc.cd/jk/xnf.json)
+
+</details>
+
+<details>
+<summary>34　<strong>少儿</strong>　·　最快 505 ms　·　平均 505 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 505 ms · [打开线路](https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer)
+
+</details>
+
+<details>
+<summary>35　<strong>优质</strong>　·　最快 515 ms　·　平均 515 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 515 ms · [打开线路](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json)
+
+</details>
+
+<details>
+<summary>36　<strong>夏夏</strong>　·　最快 524 ms　·　平均 524 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 524 ms · [打开线路](https://11405.kstore.space/xiaye/qk4k.json)
+
+</details>
+
+<details>
+<summary>37　<strong>盒子迷</strong>　·　最快 550 ms　·　平均 550 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 550 ms · [打开线路](https://盒子迷.top/禁止贩卖)
+
+</details>
+
+<details>
+<summary>38　<strong>真心</strong>　·　最快 580 ms　·　平均 580 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 580 ms · [打开线路](https://www.252035.xyz/z/FongMi.json)
+
+</details>
+
+<details>
+<summary>39　<strong>王二小</strong>　·　最快 746 ms　·　平均 748 ms　·　3/3 条可用</summary>
+
+- **主线路** · 🟢 749 ms · [打开线路](https://9280.kstore.space/newwex.json)
+- **备用线路 1** · 🟢 746 ms · [打开线路](https://9280.kstore.vip/newwex.json)
+- **备用线路 2** · 🟢 749 ms · [打开线路](https://9280.kstore.space/wex.json)
+
+</details>
+
+<details>
+<summary>40　<strong>动漫城</strong>　·　最快 814 ms　·　平均 814 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 814 ms · [打开线路](https://www.yingm.cc/dm/dm.json)
+
+</details>
+
+<details>
+<summary>41　<strong>绿茶</strong>　·　最快 912 ms　·　平均 912 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 912 ms · [打开线路](http://550.3vcn.work/cbh.json)
+
+</details>
+
+<details>
+<summary>42　<strong>金鹰</strong>　·　最快 972 ms　·　平均 972 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 972 ms · [打开线路](http://550.3vcn.work/wdjyys.json)
+
+</details>
+
+<details>
+<summary>43　<strong>挺好</strong>　·　最快 1191 ms　·　平均 1275 ms　·　2/2 条可用</summary>
+
+- **主线路** · 🟢 1191 ms · [打开线路](https://ztha.top/TVBox/thdjk.json)
+- **备用线路 1** · 🟢 1359 ms · [打开线路](http://ztha.top/TVBox/GYCK.json)
+
+</details>
+
+<details>
+<summary>44　<strong>茄子库</strong>　·　最快 2297 ms　·　平均 2297 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 2297 ms · [打开线路](https://700sjro44343.vicp.fun/eggp/qzku/tv.json)
+
+</details>
+
+<details>
+<summary>45　<strong>小虎斑</strong>　·　最快 2731 ms　·　平均 2731 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 2731 ms · [打开线路](http://hb.小虎斑.site:25252/仅供测试)
+
+</details>
+
+<details>
+<summary>46　<strong>音乐</strong>　·　最快 3233 ms　·　平均 3233 ms　·　1/1 条可用</summary>
+
+- **主线路** · 🟢 3233 ms · [打开线路](http://mzrjk.top/听歌)
+
+</details>
 
 ## 📥 获取站源
 
@@ -150,11 +372,11 @@
 
 ## 🧭 榜单说明
 
-- **过滤规则**：连接失败、超时、域名无法解析或返回非成功状态的线路，不写入订阅文件。
-- **站源保留规则**：一个站源至少有一条可用线路才会保留；全部失效则整个站源移除。
-- **响应时间**：从发起访问到服务器开始响应的时间，单位为毫秒（ms）。
-- **线路排序**：可用线路按响应速度从快到慢排名；原始地址顺序保留，首条可用地址作为主线路。
-- **实际体验**：检测来自自动检测环境，不同地区、运营商和设备的访问速度可能不同。
+- **站源排名**：一个站源只占一个名次，不按单条线路拆分排名。
+- **线路详情**：展开站源即可查看它的主线路、备用线路和各自响应时间。
+- **过滤规则**：连接失败、超时、域名无法解析或返回非成功状态的线路，不写入订阅；全部线路失效的站源整体移除。
+- **响应时间**：从发起访问到服务器开始响应的时间，单位为毫秒（ms），通常越低越快。
+- **实际体验**：检测来自自动检测环境，不同地区、运营商和设备的实际速度可能不同。
 
 ---
 
