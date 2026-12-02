@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "source/scrape.py"
+      - "source/SiteChecker.java"
+      - "source/pom.xml"
       - ".github/workflows/jiangjiang-scrape.yml"
 
 permissions:
@@ -17,12 +19,19 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+
+      - name: 设置 Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
 
       - name: 设置 Python
         uses: actions/setup-python@v5
@@ -32,7 +41,10 @@ jobs:
       - name: 安装依赖
         run: pip install requests pypinyin
 
-      - name: 采集站源并检测线路
+      - name: 编译 OkHttp 站点检测器
+        run: mvn -f source/pom.xml -DskipTests package
+
+      - name: 采集站源并检测线路内站点
         run: python source/scrape.py
 
       - name: 更新站源看板
@@ -44,7 +56,7 @@ jobs:
             echo "站源信息没有变化"
             exit 0
           fi
-          git commit -m "更新站源状态与线路速度排名"
+          git commit -m "更新站源及站点可用性"
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
