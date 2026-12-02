@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""采集中文单仓，检测线路并生成优雅的站源看板。"""
+"""采集中文单仓；使用 Java OkHttp 检测线路内部站点。"""
 import json
 import re
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import subprocess
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -20,6 +19,7 @@ SOURCE_DIR = Path(__file__).resolve().parent
 OUT = SOURCE_DIR / "api.json"
 STATUS_OUT = SOURCE_DIR / "status.json"
 README = SOURCE_DIR / "README.md"
+CHECKER_JAR = SOURCE_DIR / "target" / "site-checker-1.0.0.jar"
 CN_RE = re.compile(r"[\u4e00-\u9fff]")
 SUFFIX_RE = re.compile(r"[- _]*(?:备用|备份|备|主站|主)(?:[- _]*[0-9一二三四五六七八九十]*)$", re.I)
 HEADERS = {
@@ -27,7 +27,6 @@ HEADERS = {
     "Accept": "application/json,text/plain,*/*",
     "Referer": BASE + "api.php",
 }
-TIMEOUT = (5, 8)
 
 
 def base_name(source_name):
@@ -53,162 +52,121 @@ def valid_url(value):
     return value if parsed.scheme in ("http", "https") and parsed.netloc else ""
 
 
-def check_line(source_name, url):
-    started = time.perf_counter()
-    try:
-        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT, stream=True, allow_redirects=True)
-        elapsed = round((time.perf_counter() - started) * 1000)
-        code = response.status_code
-        response.close()
-        return {
-            "name": source_name, "url": url, "latency_ms": elapsed,
-            "status_code": code, "available": 200 <= code < 400,
-        }
-    except requests.RequestException as exc:
-        elapsed = round((time.perf_counter() - started) * 1000)
-        return {
-            "name": source_name, "url": url, "latency_ms": None,
-            "status_code": None, "available": False,
-            "error": str(exc).splitlines()[0][:120],
-        }
-
-
-def badge(label, value, color):
-    return f"https://img.shields.io/badge/{quote(label, safe='')}-{quote(str(value), safe='')}-{color}?style=for-the-badge"
-
-
 def ms(value):
     return f"{round(value)} ms" if value is not None else "—"
+
+
+def run_okhttp(targets):
+    if not CHECKER_JAR.exists():
+        raise RuntimeError(f"找不到 OkHttp 检测器：{CHECKER_JAR}")
+    completed = subprocess.run(
+        ["java", "-jar", str(CHECKER_JAR)],
+        input=json.dumps(targets, ensure_ascii=False),
+        text=True, encoding="utf-8", capture_output=True, timeout=20 * 60,
+        check=True,
+    )
+    try:
+        result = json.loads(completed.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("OkHttp 检测器没有返回有效 JSON：" + completed.stdout[-1000:]) from exc
+    if not isinstance(result, list) or len(result) != len(targets):
+        raise RuntimeError("OkHttp 检测结果数量与待检测线路数量不一致")
+    return result
 
 
 def build_readme(data, checked_at):
     sources = data["sources"]
     lines = data["lines"]
-    available = [x for x in lines if x["available"]]
-    failed = [x for x in lines if not x["available"]]
     source_total = len(sources)
     line_total = len(lines)
-    availability = round(len(available) * 100 / line_total) if line_total else 0
-    valid_latencies = [x["latency_ms"] for x in available if x["latency_ms"] is not None]
-    avg_latency = round(sum(valid_latencies) / len(valid_latencies)) if valid_latencies else None
-    fastest = min(valid_latencies, default=None)
-    protected_sources = sum(1 for x in sources if x["line_count"] > 1)
-    backup_total = sum(max(0, x["line_count"] - 1) for x in sources)
-
-    # 排名对象是站源：先看可用率，再看最快线路和平均响应；线路数只作辅助参考。
-    source_ranked = sorted(
-        sources,
-        key=lambda x: (
-            -(x["available_count"] / max(1, x["line_count"])),
-            x["best_latency_ms"] if x["best_latency_ms"] is not None else 10**9,
-            x["avg_latency_ms"] if x["avg_latency_ms"] is not None else 10**9,
-            -x["line_count"],
-            x["name"],
-        ),
-    )
-    line_map = {}
-    for line in lines:
-        line_map.setdefault(line["name"], []).append(line)
-    for own in line_map.values():
-        own.sort(key=lambda x: x.get("line_no", 999))
-
-    # 使用 GitHub README 稳定支持的 HTML 表格构建卡片，避免依赖会被过滤的 CSS。
-    source_cards = []
-    for rank, source in enumerate(source_ranked, 1):
-        source["rank"] = rank
-        medal = "🥇" if rank == 1 else "🥈" if rank == 2 else "🥉" if rank == 3 else f"{rank:02d}"
-        own = line_map.get(source["name"], [])
-        route_details = []
-        for line in own:
-            role = "主线路" if line.get("line_no") == 1 else f"备用线路 {line.get('line_no', 1) - 1}"
-            state = f"🟢 {ms(line.get('latency_ms'))}" if line["available"] else "🔴 连接失败"
-            route_details.append(f"{role}　{state}　<a href=\"{line['url']}\">打开线路 ↗</a>")
-        route_text = "<br>".join(route_details) if route_details else "暂无可用线路"
-        source_cards.append(
-            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td>'
-            f'<details><summary><strong>{medal}　{source["name"]}</strong>　　⚡ {ms(source["best_latency_ms"])}　·　{source["line_count"]} 条线路</summary>'
-            '<br><br>'
-            f'<strong>平均响应：</strong>{ms(source["avg_latency_ms"])}　　<strong>可用线路：</strong>{source["available_count"]}/{source["line_count"]}'
-            '<br><br>'
-            f'{route_text}'
-            '</details></td></tr></table>'
-        )
-
-    top_three = source_ranked[:3]
-    top_cards = []
-    for i, item in enumerate(top_three):
-        medal = ["🥇", "🥈", "🥉"][i]
-        top_cards.append(
-            '<tr><td width="28%"><strong>' + medal + '</strong></td>'
-            f'<td><strong>{item["name"]}</strong></td>'
-            f'<td align="right"><strong>{ms(item["best_latency_ms"])}</strong></td></tr>'
-        )
-    top_table = (
-        '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0">'
-        + "".join(top_cards) + '</table>'
-    ) if top_cards else "暂无可推荐站源"
+    site_total = sum(x.get("site_total", 0) for x in lines)
+    site_available = sum(x.get("site_available", 0) for x in lines)
+    site_failed = sum(x.get("site_failed", 0) for x in lines)
+    site_rate = round(site_available * 100 / site_total) if site_total else 0
 
     stats_table = (
         '<table width="100%" border="0" cellpadding="5" cellspacing="6">'
         '<tr>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>收录站源</strong><br><br><strong>{source_total}</strong> 个</td>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>可用线路</strong><br><br><strong>{len(available)}</strong> 条</td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>有效站源</strong><br><br><strong>{source_total}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>保留线路</strong><br><br><strong>{line_total}</strong> 条</td>'
         '</tr><tr>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>最快响应</strong><br><br><strong>{ms(fastest)}</strong></td>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>线路可用率</strong><br><br><strong>{availability}%</strong></td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>可用站点</strong><br><br><strong>{site_available}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>失效站点</strong><br><br><strong>{site_failed}</strong> 个</td>'
         '</tr></table>'
     )
 
+    cards = []
+    for source in sources:
+        own = [x for x in lines if x["name"] == source["name"]]
+        line_rows = []
+        for line in own:
+            good = line.get("site_available", 0)
+            bad = line.get("site_failed", 0)
+            line_rows.append(
+                '<tr><td>'
+                f'<strong>线路 {line.get("line_no", 1)}</strong><br>'
+                f'<a href="{line["url"]}">打开线路 ↗</a>'
+                '</td><td align="right">'
+                f'🟢 {good} 可用<br>🔴 {bad} 失效'
+                '</td></tr>'
+            )
+        details = (
+            '<details><summary><strong>查看线路检测明细（'
+            f'{len(own)} 条有效线路）</strong></summary><br>'
+            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0">'
+            + "".join(line_rows) + '</table></details>'
+        )
+        cards.append(
+            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td>'
+            f'<strong>{source["name"]}</strong><br><br>'
+            f'线路：{source["line_count"]} 条　·　'
+            f'站点：🟢 {source["site_available"]} 可用　🔴 {source["site_failed"]} 失效'
+            '<br><br>' + details + '</td></tr></table>'
+        )
+
     return "\n".join([
-        "# ✨ 江江 · 影视站源精选看板",
+        "# ✨ 江江 · 影视站源检测看板",
         "",
         "<div align=\"center\">",
         "",
-        "**好源常新，好线路常快。**",
+        "**看线路，更看线路里的每一个站点。**",
         "",
-        "优质站源 · 实时检测 · 速度排行",
+        "OkHttp 实测 · 站点状态 · 失效线路自动淘汰",
         "",
         "</div>",
         "",
         f"> 🕒 **最近更新：** {checked_at}（北京时间）",
         "",
-        "## 📊 站源概况",
+        "## 📊 检测概况",
         "",
         stats_table,
         "",
-        f"> 📈 **平均响应：** {ms(avg_latency)}　·　🛟 **备用线路：** {backup_total} 条",
+        f"> 📈 **站点可用率：** {site_rate}%　·　统计范围为保留下来的有效线路",
         "",
-        "## 🏆 站源速度排行榜",
+        "## 📡 各站源详情",
         "",
-        top_table,
+        "每个站源统计其有效线路内的站点。失效站点只标记、不删除；只有整条线路没有任何可用站点时，才会从结果中淘汰。",
         "",
-        "按站源整体表现排名，一个站源只占一个名次。下方点击站源卡片可展开主线路和备用线路。",
-        "",
-        *source_cards,
-        "",
-        "## 📥 订阅地址",
-        "",
-        '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="12" cellspacing="0"><tr><td>'
-        '<strong>📦 完整站源列表</strong><br><br>'
-        '<a href="https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json">查看 JSON 文件 ↗</a>'
-        '　·　'
-        '<a href="https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json">订阅直连地址 ↗</a>'
-        '</td></tr></table>',
+        *cards,
         "",
         "## 🧭 检测说明",
         "",
-        "- 连接失败、超时、域名无法解析或返回异常状态的线路会自动过滤；全部失效的站源不进入订阅。",
-        "- 响应时间来自自动检测环境，不同地区、运营商和设备的实际速度可能不同。",
+        "- 使用 OkHttp 请求线路配置，并逐个检测配置中的站点接口；不是只看线路 JSON 地址能否返回 HTTP 200。",
+        "- 站点保留原样，只记录可用/失效状态；单条线路至少有一个可用站点才会保留。",
+        "- 完全失效的线路不会写入最终站源列表；没有任何有效线路的站源也不会显示。",
+        "- 牛二与王二小合并，统一显示为「王二小」。",
+        "- 检测结果来自 GitHub Actions 运行环境，地区网络差异可能导致实际结果不同。",
         "",
         "---",
         "",
         "<div align=\"center\">",
         "",
-        "**持续更新 · 优选线路 · 畅快观影**",
+        "**持续更新 · 真实检测 · 只留有效线路**",
         "",
         "</div>",
         "",
     ])
+
 
 def main():
     response = requests.get(LIST_URL, headers=HEADERS, timeout=(15, 45))
@@ -228,94 +186,76 @@ def main():
         display_name = short_name(base_name(full_name))
         if not display_name:
             continue
+        # 牛二与王二小属于同一站源，所有地址归并到王二小名下。
+        if display_name == "牛二":
+            display_name = "王二小"
         item = merged.setdefault(display_name, {
-            "id": make_id(display_name), "name": display_name,
-            "urls": [], "primary_urls": [],
+            "id": make_id(display_name), "name": display_name, "urls": [], "primary_urls": [],
         })
         if url not in item["urls"]:
             item["urls"].append(url)
         if full_name.endswith(("主", "主站")) and url not in item["primary_urls"]:
             item["primary_urls"].append(url)
 
-    result = []
-    seen_ids = {}
+    sources = []
     for item in merged.values():
-        ordered_urls = item["primary_urls"] + [u for u in item["urls"] if u not in item["primary_urls"]]
-        if item["id"] in seen_ids:
-            target = seen_ids[item["id"]]
-            for url in ordered_urls:
-                if url not in target["urls"]:
-                    target["urls"].append(url)
-            continue
-        record = {"id": item["id"], "name": item["name"], "urls": ordered_urls}
-        seen_ids[item["id"]] = record
-        result.append(record)
+        ordered = item["primary_urls"] + [u for u in item["urls"] if u not in item["primary_urls"]]
+        sources.append({"id": item["id"], "name": item["name"], "urls": ordered})
 
     targets = [
         {"name": source["name"], "url": url, "line_no": index}
-        for source in result for index, url in enumerate(source["urls"], 1)
+        for source in sources for index, url in enumerate(source["urls"], 1)
     ]
-    checks = []
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        futures = [pool.submit(check_line, target["name"], target["url"]) for target in targets]
-        for future, target in zip(futures, targets):
-            pass
-        target_by_key = {(x["name"], x["url"]): x["line_no"] for x in targets}
-        for future in as_completed(futures):
-            item = future.result()
-            item["line_no"] = target_by_key[(item["name"], item["url"])]
-            checks.append(item)
-
+    checks = run_okhttp(targets)
     checked_at = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
-    # 只保留 HTTP 200-399 的可用线路；完全失效的站源整体剔除。
-    available_checks = [x for x in checks if x["available"] and x.get("status_code") is not None and 200 <= x["status_code"] < 400]
-    filtered_sources = []
-    filtered_checks = []
-    for source in result:
-        own = sorted(
-            [x for x in available_checks if x["name"] == source["name"]],
-            key=lambda x: x["line_no"],
-        )
-        if not own:
+
+    checks_by_source = {}
+    for item in checks:
+        checks_by_source.setdefault(item["name"], []).append(item)
+
+    kept_sources = []
+    kept_lines = []
+    for source in sources:
+        own = sorted(checks_by_source.get(source["name"], []), key=lambda x: x.get("line_no", 999))
+        # 只淘汰整条线路无可用站点的线路；线路中的失效站点仍保留在状态数据中。
+        live = [x for x in own if x.get("available") and x.get("site_available", 0) > 0]
+        if not live:
             continue
-        source["urls"] = [x["url"] for x in own]
-        source["line_count"] = len(own)
-        source["available_count"] = len(own)
-        source["best_latency_ms"] = min(x["latency_ms"] for x in own)
-        source["avg_latency_ms"] = round(sum(x["latency_ms"] for x in own) / len(own))
-        best = min(own, key=lambda x: x["latency_ms"])
-        source["best_url"] = best["url"]
-        filtered_sources.append(source)
-        for line_no, item in enumerate(own, 1):
-            item["line_no"] = line_no
-            filtered_checks.append(item)
+        source_lines = []
+        for new_no, line in enumerate(live, 1):
+            line["line_no"] = new_no
+            source_lines.append(line)
+            kept_lines.append(line)
+        source["urls"] = [x["url"] for x in source_lines]
+        source["line_count"] = len(source_lines)
+        source["site_total"] = sum(x.get("site_total", 0) for x in source_lines)
+        source["site_available"] = sum(x.get("site_available", 0) for x in source_lines)
+        source["site_failed"] = sum(x.get("site_failed", 0) for x in source_lines)
+        kept_sources.append(source)
 
-    result = filtered_sources
-    checks = filtered_checks  # 保留站源内部线路顺序，不给单条线路单独排名
-
-    # 订阅文件只写入可用站源和可用线路，字段保持 id/name/urls。
     api_result = [
         {"id": source["id"], "name": source["name"], "urls": source["urls"]}
-        for source in result
+        for source in kept_sources
     ]
     OUT.write_text(json.dumps(api_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     status = {
         "updated_at_beijing": checked_at,
-        "source_count": len(result),
-        "line_count": len(checks),
-        "available_count": len(checks),
-        "unavailable_count": 0,
-        "sources": result,
-        "lines": checks,
+        "source_count": len(kept_sources),
+        "line_count": len(kept_lines),
+        "site_total": sum(x["site_total"] for x in kept_sources),
+        "site_available": sum(x["site_available"] for x in kept_sources),
+        "site_failed": sum(x["site_failed"] for x in kept_sources),
+        "sources": kept_sources,
+        "lines": kept_lines,
     }
     STATUS_OUT.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     README.write_text(build_readme(status, checked_at), encoding="utf-8")
 
-    print(f"原始记录：{len(rows)}")
-    print(f"收录站源：{len(result)}")
-    print(f"收录线路：{len(checks)}")
-    print("失效线路：已过滤，不写入订阅")
+    print(f"上游记录：{len(rows)}")
+    print(f"保留站源：{len(kept_sources)}")
+    print(f"保留线路：{len(kept_lines)}（整条线路无可用站点才淘汰）")
+    print(f"站点：可用 {status['site_available']}，失效 {status['site_failed']}（失效站点仍保留）")
     print(f"更新时间（北京时间）：{checked_at}")
 
 
