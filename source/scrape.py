@@ -159,7 +159,7 @@ def build_readme(data, checked_at):
         "",
         "## 🏆 站源速度榜",
         "",
-        f"> 🥇 {top_three[0]['name']} · {ms(top_three[0]['best_latency_ms'])}　　" + (f"🥈 {top_three[1]['name']} · {ms(top_three[1]['best_latency_ms'])}　　" if len(top_three)>1 else "") + (f"🥉 {top_three[2]['name']} · {ms(top_three[2]['best_latency_ms'])}" if len(top_three)>2 else ""),
+        f"> {top_text}",
         "",
         "按站源排名，每个站源只占一个名次。点击名称展开线路详情；列表默认收起，手机浏览更清爽。",
         "",
