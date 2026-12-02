@@ -99,96 +99,51 @@ def build_readme(data, checked_at):
     site_available = sum(x.get("site_available", 0) for x in sources)
     site_failed = sum(x.get("site_failed", 0) for x in sources)
     site_rate = round(site_available * 100 / site_total) if site_total else 0
-
-    stats_table = (
-        '<table width="100%" border="0" cellpadding="5" cellspacing="4">'
-        '<tr>'
-        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>有效站源</strong><br><strong>{source_total}</strong> 个</td>'
-        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>保留线路</strong><br><strong>{line_total}</strong> 条</td>'
-        '</tr><tr>'
-        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>可用站点</strong><br><strong>{site_available}</strong> 个</td>'
-        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>失效站点</strong><br><strong>{site_failed}</strong> 个</td>'
-        '</tr></table>'
-    )
-
-    cards = []
+    rate_bar = "▰" * round(site_rate / 10) + "▱" * (10 - round(site_rate / 10))
+    output = [
+        "# 江江 · 影视站源", "",
+        "> **线路状态一目了然，站点情况真实检测。**", "",
+        f"🕒 更新于 **{checked_at}**（北京时间）", "",
+        "## 总览", "",
+        f"**{source_total}** 个站源　·　**{line_total}** 条有效线路", "",
+        f"🟢 **{site_available}** 可用　·　🔴 **{site_failed}** 失效", "",
+        f"站点可用率 **{site_rate}%**　{rate_bar}", "",
+        "---", "", "## 站源列表", "",
+        "每个站源只检测一条代表线路的站点；同源镜像线路不重复统计。失效站点保留记录，整条失效线路不列入有效线路。", ""
+    ]
     for source in sources:
         own = [x for x in lines if x["name"] == source["name"]]
-        line_rows = []
+        total = source.get("site_total", 0)
+        available = source.get("site_available", 0)
+        failed = source.get("site_failed", 0)
+        rate = round(available * 100 / total) if total else 0
+        output.extend([
+            f"### {source['name']}", "",
+            f"🟢 **{available}** 可用　·　🔴 **{failed}** 失效", "",
+            f"**{source['line_count']}** 条线路　·　站点可用率 **{rate}%**", "",
+            f"<details><summary>线路明细 · {len(own)} 条</summary>", ""
+        ])
         for line in own:
-            good = line.get("site_available", 0)
-            bad = line.get("site_failed", 0)
-            detail = (f'🟢 {good} 可用<br>🔴 {bad} 失效'
-                      if line.get("site_checked") else '仅检测线路配置可访问性')
-            line_rows.append(
-                '<tr><td>'
-                f'<strong>线路 {line.get("line_no", 1)}</strong><br>'
-                f'<a href="{line["url"]}">打开线路 ↗</a><br>'
-                f'{detail}'
-                '</td></tr>'
-            )
-        details = (
-            '<details><summary><strong>查看线路检测明细（'
-            f'{len(own)} 条有效线路）</strong></summary><br>'
-            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0">'
-            + "".join(line_rows) + '</table></details>'
-        )
-        cards.append(
-            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td>'
-            f'<strong>{source["name"]}</strong><br><br>'
-            f'线路：{source["line_count"]} 条'
-            '<br><br>'
-            '<table width="100%" border="0" cellpadding="5" cellspacing="3"><tr>'
-            f'<td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>{source["site_available"]}</strong> 可用</td>'
-            f'<td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>{source["site_failed"]}</strong> 失效</td>'
-            '</tr></table>'
-            '<br>' + details + '</td></tr></table>'
-        )
-
-    return "\n".join([
-        "# ✨ 江江 · 影视站源检测看板",
-        "",
-        "<div align=\"center\">",
-        "",
-        "**看线路，更看线路里的每一个站点。**",
-        "",
-        "OkHttp 实测 · 站点状态 · 失效线路自动淘汰",
-        "",
-        "</div>",
-        "",
-        f"> 🕒 **最近更新：** {checked_at}（北京时间）",
-        "",
-        "## 📊 检测概况",
-        "",
-        stats_table,
-        "",
-        f"> 📈 **站点可用率：** {site_rate}%　·　统计范围为保留下来的有效线路",
-        "",
-        "## 📡 各站源详情",
-        "",
-        "每个站源只抽取一条代表线路检测内部站点，避免镜像线路重复计数；其余线路只检测配置地址是否可访问。失效站点只标记、不删除。",
-        "",
-        *cards,
-        "",
-        "## 🧭 检测说明",
-        "",
-        "- 使用 OkHttp 请求线路配置，并并发检测代表线路中的站点接口；不是只看线路 JSON 地址能否返回 HTTP 200。",
-        "- 站点保留原样，只记录可用/失效状态；单条线路至少有一个可用站点才会保留。",
-        "- 完全失效的线路不会写入最终站源列表；没有任何有效线路的站源也不会显示。",
+            line_no = line.get("line_no", 1)
+            url = line["url"]
+            latency = f" · {line['latency_ms']} ms" if line.get("latency_ms") is not None else ""
+            if line.get("site_checked"):
+                line_text = f"🟢 {line.get('site_available', 0)} 可用 · 🔴 {line.get('site_failed', 0)} 失效"
+            else:
+                line_text = "仅检测线路配置可访问性"
+            output.append(f"- **线路 {line_no}** · [{line_text}{latency}]({url})")
+        output.extend(["", "</details>", "", "---", ""])
+    output.extend([
+        "## 检测说明", "",
+        "- 使用 OkHttp 检测线路配置及代表线路中的站点接口。",
+        "- 同一站源仅统计一条代表线路的站点，避免镜像重复计数。",
+        "- 站点只标记状态，不删除；完全失效的线路会从有效线路中剔除。",
         "- 牛二与王二小合并，统一显示为「王二小」。",
-        "- 检测结果来自 GitHub Actions 运行环境，地区网络差异可能导致实际结果不同。",
-        "",
-        "---",
-        "",
-        "<div align=\"center\">",
-        "",
-        "**持续更新 · 真实检测 · 只留有效线路**",
-        "",
-        "</div>",
-        "",
+        "- 检测结果来自 GitHub Actions 运行环境，不同地区的访问结果可能不同。",
+        "", "---", "",
+        "<div align=\"center\">持续更新 · 真实检测 · 只保留有效线路</div>", ""
     ])
-
-
+    return "\\n".join(output)
 def main():
     response = requests.get(LIST_URL, headers=HEADERS, timeout=(15, 45))
     response.raise_for_status()
