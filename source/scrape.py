@@ -280,9 +280,7 @@ def main():
             filtered_checks.append(item)
 
     result = filtered_sources
-    checks = sorted(filtered_checks, key=lambda x: x["latency_ms"])
-    for rank, item in enumerate(checks, 1):
-        item["rank"] = rank
+    checks = filtered_checks  # 保留站源内部线路顺序，不给单条线路单独排名
 
     # 订阅文件只写入可用站源和可用线路，字段保持 id/name/urls。
     api_result = [
