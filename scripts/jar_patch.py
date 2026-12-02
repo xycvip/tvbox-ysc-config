@@ -102,7 +102,14 @@ def main():
         if source_url is None:
             print(f"提示：来源 {sid} 没有记录实际成功的配置地址；相对 JAR 将保持原样，避免错误拼接。")
         source_jar = original.get("spider")
-        source_jar = resolve_jar(source_jar, source_url) if source_jar else None
+        if source_jar:
+            jar_address = source_jar.split(";", 1)[0].strip() if isinstance(source_jar, str) else ""
+            jar_is_absolute = bool(urllib.parse.urlsplit(jar_address).scheme)
+            if source_url or jar_is_absolute:
+                source_jar = resolve_jar(source_jar, source_url)
+            else:
+                # 没有实际成功地址时，不把相对 JAR 错误绑定到聚合配置。
+                source_jar = None
 
         for site in sites:
             if not isinstance(site, dict):
