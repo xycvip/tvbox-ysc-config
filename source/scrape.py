@@ -112,15 +112,6 @@ def build_readme(data, checked_at):
     for own in line_map.values():
         own.sort(key=lambda x: x.get("line_no", 999))
 
-    badges = [
-        f"![站源数量]({badge('收录站源', source_total, 'blue')})",
-        f"![线路总数]({badge('可用线路', line_total, 'informational')})",
-        f"![可用率]({badge('线路可用率', str(availability) + '%', 'brightgreen' if availability >= 80 else 'orange' if availability >= 50 else 'red')})",
-        f"![更新时间]({badge('北京时间', checked_at, 'blueviolet')})",
-    ]
-    if fastest is not None:
-        badges.append(f"![最快响应]({badge('最快响应', ms(fastest), 'success')})")
-
     source_cards = []
     for rank, source in enumerate(source_ranked, 1):
         source["rank"] = rank
@@ -134,8 +125,9 @@ def build_readme(data, checked_at):
         route_text = "\n".join(route_details) if route_details else "- 暂无可用线路"
         source_cards.append(
             f"<details>\n"
-            f"<summary>{medal}　<strong>{source['name']}</strong>　·　最快 {ms(source['best_latency_ms'])}　·　"
-            f"平均 {ms(source['avg_latency_ms'])}　·　{source['available_count']}/{source['line_count']} 条可用</summary>\n\n"
+            f"<summary>{medal}　<strong>{source['name']}</strong>　·　{ms(source['best_latency_ms'])}　·　"
+            f"{source['line_count']} 条线路</summary>\n\n"
+            f"**平均响应：** {ms(source['avg_latency_ms'])}　·　**可用：** {source['available_count']}/{source['line_count']}\n\n"
             f"{route_text}\n\n"
             f"</details>"
         )
@@ -146,52 +138,46 @@ def build_readme(data, checked_at):
         for i, item in enumerate(top_three)
     ) if top_three else "暂无可推荐站源"
 
-    return "\n".join([
+    return "\\n".join([
         "# ✨ 江江 · 影视站源精选看板",
         "",
-        "<div align=\"center\">",
+        "<div align=\\"center\\">",
         "",
         "**好源常新，好线路常快。**",
         "",
-        "以站源为单位精选排序，每个站源只上榜一次；线路详情收纳在站源下方。",
+        "手机优先 · 站源排名 · 线路详情按需展开",
         "",
         "</div>",
         "",
-        "  ".join(badges),
+        f"> 🕒 **更新于** {checked_at}（北京时间）",
         "",
-        f"> 🕒 **最近检测：** {checked_at}（北京时间）",
-        f"> 🚀 **最快响应：** {ms(fastest)}　 ·　 📈 **平均响应：** {ms(avg_latency)}　 ·　 🛟 **备用线路：** {backup_total} 条",
+        "## 📊 站源概况",
         "",
-        "## 📊 今日站源概况",
+        f"**{source_total} 个站源**　·　**{len(available)} 条可用线路**　·　**{availability}% 可用率**",
         "",
-        "| 精选站源 | 可用线路 | 备用线路 | 线路可用率 | 多线路站源 |",
-        "|:---:|:---:|:---:|:---:|:---:|",
-        f"| **{source_total}** | **{len(available)}** | **{backup_total}** | **{availability}%** | **{protected_sources}** |",
+        f"⚡ 最快 **{ms(fastest)}**　·　📈 平均 **{ms(avg_latency)}**　·　🛟 备用线路 **{backup_total} 条**",
         "",
-        "## 🏆 站源精选排行榜",
+        "## 🏆 站源速度榜",
         "",
-        f"> 本次前三名：{top_text}",
+        f"> 🥇 {top_three[0]['name']} · {ms(top_three[0]['best_latency_ms'])}　　" + (f"🥈 {top_three[1]['name']} · {ms(top_three[1]['best_latency_ms'])}　　" if len(top_three)>1 else "") + (f"🥉 {top_three[2]['name']} · {ms(top_three[2]['best_latency_ms'])}" if len(top_three)>2 else ""),
         "",
-        "排名以站源为单位：优先比较站源线路可用率，再比较最快响应、平均响应；线路数量仅作辅助参考。同一站源不会重复占榜。",
+        "按站源排名，每个站源只占一个名次。点击名称展开线路详情；列表默认收起，手机浏览更清爽。",
         "",
         *source_cards,
         "",
         "## 📥 获取站源",
         "",
-        "- [打开完整站源列表](https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json)",
-        "- [复制订阅直达地址](https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json)",
+        "- **订阅文件：** [打开完整站源列表](https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json)",
+        "- **直连地址：** [复制订阅 JSON](https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json)",
         "",
-        "## 🧭 榜单说明",
+        "## 🧭 检测说明",
         "",
-        "- **站源排名**：一个站源只占一个名次，不按单条线路拆分排名。",
-        "- **线路详情**：展开站源即可查看它的主线路、备用线路和各自响应时间。",
-        "- **过滤规则**：连接失败、超时、域名无法解析或返回非成功状态的线路，不写入订阅；全部线路失效的站源整体移除。",
-        "- **响应时间**：从发起访问到服务器开始响应的时间，单位为毫秒（ms），通常越低越快。",
-        "- **实际体验**：检测来自自动检测环境，不同地区、运营商和设备的实际速度可能不同。",
+        "- 连接失败、超时、域名无法解析或返回异常状态的线路会自动过滤；全部失效的站源不进入订阅。",
+        "- 响应时间来自自动检测环境，不同地区、运营商和设备的实际速度可能不同。",
         "",
         "---",
         "",
-        "<div align=\"center\">",
+        "<div align=\\"center\\">",
         "",
         "**持续更新 · 优选线路 · 畅快观影**",
         "",
