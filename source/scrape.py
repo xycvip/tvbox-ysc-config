@@ -101,13 +101,13 @@ def build_readme(data, checked_at):
     site_rate = round(site_available * 100 / site_total) if site_total else 0
 
     stats_table = (
-        '<table width="100%" border="0" cellpadding="5" cellspacing="6">'
+        '<table width="100%" border="0" cellpadding="5" cellspacing="4">'
         '<tr>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>有效站源</strong><br><br><strong>{source_total}</strong> 个</td>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>保留线路</strong><br><br><strong>{line_total}</strong> 条</td>'
+        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>有效站源</strong><br><strong>{source_total}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>保留线路</strong><br><strong>{line_total}</strong> 条</td>'
         '</tr><tr>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>可用站点</strong><br><br><strong>{site_available}</strong> 个</td>'
-        f'<td width="50%" bgcolor="#f6f8fa"><strong>失效站点</strong><br><br><strong>{site_failed}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>可用站点</strong><br><strong>{site_available}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa" align="center"><strong>失效站点</strong><br><strong>{site_failed}</strong> 个</td>'
         '</tr></table>'
     )
 
@@ -123,8 +123,7 @@ def build_readme(data, checked_at):
             line_rows.append(
                 '<tr><td>'
                 f'<strong>线路 {line.get("line_no", 1)}</strong><br>'
-                f'<a href="{line["url"]}">打开线路 ↗</a>'
-                '</td><td align="right">'
+                f'<a href="{line["url"]}">打开线路 ↗</a><br>'
                 f'{detail}'
                 '</td></tr>'
             )
@@ -137,9 +136,13 @@ def build_readme(data, checked_at):
         cards.append(
             '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td>'
             f'<strong>{source["name"]}</strong><br><br>'
-            f'线路：{source["line_count"]} 条　·　'
-            f'站点：🟢 {source["site_available"]} 可用　🔴 {source["site_failed"]} 失效'
-            '<br><br>' + details + '</td></tr></table>'
+            f'线路：{source["line_count"]} 条'
+            '<br><br>'
+            '<table width="100%" border="0" cellpadding="5" cellspacing="3"><tr>'
+            f'<td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>{source["site_available"]}</strong> 可用</td>'
+            f'<td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>{source["site_failed"]}</strong> 失效</td>'
+            '</tr></table>'
+            '<br>' + details + '</td></tr></table>'
         )
 
     return "\n".join([
