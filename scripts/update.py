@@ -68,6 +68,9 @@ def load_previous_jar_base_urls():
             continue
         sid = str(source.get("id", ""))
         base_url = source.get("jar_base_url")
+        if not isinstance(base_url, str) or not urllib.parse.urlsplit(base_url).scheme:
+            # 兼容修复前的 status.json：旧字段 used_url 在成功抓取时保存的就是真实地址。
+            base_url = source.get("used_url")
         if isinstance(base_url, str) and urllib.parse.urlsplit(base_url).scheme:
             result[sid] = base_url
     return result
