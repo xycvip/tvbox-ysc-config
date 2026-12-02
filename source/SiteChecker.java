@@ -91,13 +91,6 @@ public class SiteChecker {
       JsonObject root;
       JsonObject fetch = probe(url, false);
       if (!fetch.get("available").getAsBoolean()) throw new IOException(fetch.has("error") ? fetch.get("error").getAsString() : "线路配置不可访问");
-      Request req = new Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (compatible; JiangJiangSiteCheck/1.0)").get().build();
-      try (Response response = CLIENT.newCall(req).execute()) {
-        String body = readHead(response.body(), 8 * 1024 * 1024);
-        JsonElement parsed = JsonParser.parseString(body);
-        if (!parsed.isJsonObject()) throw new IOException("配置不是 JSON 对象");
-        root = parsed.getAsJsonObject();
-      }
       if (!checkSites) {
         out.addProperty("available", true);
         out.addProperty("site_total", 0); out.addProperty("site_available", 0); out.addProperty("site_failed", 0);
@@ -105,6 +98,13 @@ public class SiteChecker {
         out.addProperty("latency_ms", fetch.has("latency_ms") ? fetch.get("latency_ms").getAsLong() : 0);
         out.addProperty("status_code", fetch.has("status_code") ? fetch.get("status_code").getAsInt() : 200);
         return out;
+      }
+      Request req = new Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (compatible; JiangJiangSiteCheck/1.0)").get().build();
+      try (Response response = CLIENT.newCall(req).execute()) {
+        String body = readHead(response.body(), 8 * 1024 * 1024);
+        JsonElement parsed = JsonParser.parseString(body);
+        if (!parsed.isJsonObject()) throw new IOException("配置不是 JSON 对象");
+        root = parsed.getAsJsonObject();
       }
       JsonArray sites = root.getAsJsonArray("sites");
       if (sites == null) throw new IOException("配置中没有 sites 列表");
