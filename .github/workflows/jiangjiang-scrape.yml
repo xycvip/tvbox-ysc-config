@@ -17,7 +17,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -32,19 +32,19 @@ jobs:
       - name: 安装依赖
         run: pip install requests pypinyin
 
-      - name: 采集中文单仓
+      - name: 采集站源并检测线路
         run: python source/scrape.py
 
-      - name: 保存 api.json
+      - name: 更新站源看板
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source/api.json
+          git add source/api.json source/status.json README.md
           if git diff --cached --quiet; then
-            echo "api.json 无变化"
+            echo "站源信息没有变化"
             exit 0
           fi
-          git commit -m "更新江江中文单仓接口"
+          git commit -m "更新站源状态与线路速度排名"
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
