@@ -112,6 +112,7 @@ def build_readme(data, checked_at):
     for own in line_map.values():
         own.sort(key=lambda x: x.get("line_no", 999))
 
+    # 使用 GitHub README 稳定支持的 HTML 表格构建卡片，避免依赖会被过滤的 CSS。
     source_cards = []
     for rank, source in enumerate(source_ranked, 1):
         source["rank"] = rank
@@ -121,22 +122,42 @@ def build_readme(data, checked_at):
         for line in own:
             role = "主线路" if line.get("line_no") == 1 else f"备用线路 {line.get('line_no', 1) - 1}"
             state = f"🟢 {ms(line.get('latency_ms'))}" if line["available"] else "🔴 连接失败"
-            route_details.append(f"- **{role}** · {state} · [打开线路]({line['url']})")
-        route_text = "\n".join(route_details) if route_details else "- 暂无可用线路"
+            route_details.append(f"{role}　{state}　<a href=\"{line['url']}\">打开线路 ↗</a>")
+        route_text = "<br>".join(route_details) if route_details else "暂无可用线路"
         source_cards.append(
-            f"<details>\n"
-            f"<summary>{medal}　<strong>{source['name']}</strong>　·　{ms(source['best_latency_ms'])}　·　"
-            f"{source['line_count']} 条线路</summary>\n\n"
-            f"**平均响应：** {ms(source['avg_latency_ms'])}　·　**可用：** {source['available_count']}/{source['line_count']}\n\n"
-            f"{route_text}\n\n"
-            f"</details>"
+            '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td>'
+            f'<details><summary><strong>{medal}　{source["name"]}</strong>　　⚡ {ms(source["best_latency_ms"])}　·　{source["line_count"]} 条线路</summary>'
+            '<br><br>'
+            f'<strong>平均响应：</strong>{ms(source["avg_latency_ms"])}　　<strong>可用线路：</strong>{source["available_count"]}/{source["line_count"]}'
+            '<br><br>'
+            f'{route_text}'
+            '</details></td></tr></table>'
         )
 
     top_three = source_ranked[:3]
-    top_text = "　　".join(
-        f"**{['🥇','🥈','🥉'][i]} {item['name']}** · {ms(item['best_latency_ms'])}"
-        for i, item in enumerate(top_three)
-    ) if top_three else "暂无可推荐站源"
+    top_cards = []
+    for i, item in enumerate(top_three):
+        medal = ["🥇", "🥈", "🥉"][i]
+        top_cards.append(
+            '<tr><td width="28%"><strong>' + medal + '</strong></td>'
+            f'<td><strong>{item["name"]}</strong></td>'
+            f'<td align="right"><strong>{ms(item["best_latency_ms"])}</strong></td></tr>'
+        )
+    top_table = (
+        '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0">'
+        + "".join(top_cards) + '</table>'
+    ) if top_cards else "暂无可推荐站源"
+
+    stats_table = (
+        '<table width="100%" border="0" cellpadding="5" cellspacing="6">'
+        '<tr>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>收录站源</strong><br><br><strong>{source_total}</strong> 个</td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>可用线路</strong><br><br><strong>{len(available)}</strong> 条</td>'
+        '</tr><tr>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>最快响应</strong><br><br><strong>{ms(fastest)}</strong></td>'
+        f'<td width="50%" bgcolor="#f6f8fa"><strong>线路可用率</strong><br><br><strong>{availability}%</strong></td>'
+        '</tr></table>'
+    )
 
     return "\n".join([
         "# ✨ 江江 · 影视站源精选看板",
@@ -145,30 +166,34 @@ def build_readme(data, checked_at):
         "",
         "**好源常新，好线路常快。**",
         "",
-        "手机优先 · 站源排名 · 线路详情按需展开",
+        "优质站源 · 实时检测 · 速度排行",
         "",
         "</div>",
         "",
-        f"> 🕒 **更新于** {checked_at}（北京时间）",
+        f"> 🕒 **最近更新：** {checked_at}（北京时间）",
         "",
         "## 📊 站源概况",
         "",
-        f"**{source_total} 个站源**　·　**{len(available)} 条可用线路**　·　**{availability}% 可用率**",
+        stats_table,
         "",
-        f"⚡ 最快 **{ms(fastest)}**　·　📈 平均 **{ms(avg_latency)}**　·　🛟 备用线路 **{backup_total} 条**",
+        f"> 📈 **平均响应：** {ms(avg_latency)}　·　🛟 **备用线路：** {backup_total} 条",
         "",
-        "## 🏆 站源速度榜",
+        "## 🏆 站源速度排行榜",
         "",
-        f"> {top_text}",
+        top_table,
         "",
-        "按站源排名，每个站源只占一个名次。点击名称展开线路详情；列表默认收起，手机浏览更清爽。",
+        "按站源整体表现排名，一个站源只占一个名次。下方点击站源卡片可展开主线路和备用线路。",
         "",
         *source_cards,
         "",
-        "## 📥 获取站源",
+        "## 📥 订阅地址",
         "",
-        "- **订阅文件：** [打开完整站源列表](https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json)",
-        "- **直连地址：** [复制订阅 JSON](https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json)",
+        '<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="12" cellspacing="0"><tr><td>'
+        '<strong>📦 完整站源列表</strong><br><br>'
+        '<a href="https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json">查看 JSON 文件 ↗</a>'
+        '　·　'
+        '<a href="https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json">订阅直连地址 ↗</a>'
+        '</td></tr></table>',
         "",
         "## 🧭 检测说明",
         "",
