@@ -57,6 +57,13 @@ def is_java_site(site):
 
 def main():
     cfg = read_json(SOURCES_FILE)
+    status_path = os.path.join(OUTPUT_DIR, "status.json")
+    status = read_json(status_path) if os.path.isfile(status_path) else {}
+    status_by_id = {
+        str(item.get("id")): item
+        for item in status.get("sources", [])
+        if isinstance(item, dict) and item.get("id") is not None
+    }
     aggregate = read_json(AGGREGATE_FILE)
     aggregate_sites = aggregate.get("sites", [])
     if not isinstance(aggregate_sites, list):
@@ -85,7 +92,15 @@ def main():
         if not isinstance(sites, list):
             continue
         source_count += 1
-        source_url = get_source_url(source)
+        source_status = status_by_id.get(str(sid), {})
+        source_url = source_status.get("jar_base_url")
+        if not isinstance(source_url, str) or not urllib.parse.urlsplit(source_url).scheme:
+            # 兼容旧状态文件：只有明确记录的真实成功地址才使用；缓存占位符不作为 URL。
+            source_url = source_status.get("used_url")
+        if not isinstance(source_url, str) or not urllib.parse.urlsplit(source_url).scheme:
+            source_url = None
+        if source_url is None:
+            print(f"提示：来源 {sid} 没有记录实际成功的配置地址；相对 JAR 将保持原样，避免错误拼接。")
         source_jar = original.get("spider")
         source_jar = resolve_jar(source_jar, source_url) if source_jar else None
 
