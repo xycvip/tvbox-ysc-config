@@ -12,6 +12,8 @@ public class SiteChecker {
       .writeTimeout(8, TimeUnit.SECONDS)
       .followRedirects(true).followSslRedirects(true).build();
   static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+  static final ExecutorService SITE_POOL = Executors.newFixedThreadPool(64);
+  static final java.util.concurrent.atomic.AtomicInteger SITE_DONE = new java.util.concurrent.atomic.AtomicInteger();
 
   static String readHead(ResponseBody body, int max) throws IOException {
     if (body == null) return "";
@@ -82,6 +84,8 @@ public class SiteChecker {
     String source = target.get("name").getAsString(), url = target.get("url").getAsString();
     out.addProperty("name", source); out.addProperty("url", url);
     if (target.has("line_no")) out.add("line_no", target.get("line_no"));
+    boolean checkSites = !target.has("check_sites") || target.get("check_sites").getAsBoolean();
+    out.addProperty("site_checked", checkSites);
     JsonArray sitesOut = new JsonArray();
     try {
       JsonObject root;
@@ -94,34 +98,50 @@ public class SiteChecker {
         if (!parsed.isJsonObject()) throw new IOException("配置不是 JSON 对象");
         root = parsed.getAsJsonObject();
       }
+      if (!checkSites) {
+        out.addProperty("available", true);
+        out.addProperty("site_total", 0); out.addProperty("site_available", 0); out.addProperty("site_failed", 0);
+        out.add("sites", sitesOut);
+        out.addProperty("latency_ms", fetch.has("latency_ms") ? fetch.get("latency_ms").getAsLong() : 0);
+        out.addProperty("status_code", fetch.has("status_code") ? fetch.get("status_code").getAsInt() : 200);
+        return out;
+      }
       JsonArray sites = root.getAsJsonArray("sites");
       if (sites == null) throw new IOException("配置中没有 sites 列表");
       String spider = firstUrl(root.get("spider"));
       List<JsonObject> candidates = new ArrayList<>();
+      List<Future<JsonObject>> siteFutures = new ArrayList<>();
       for (JsonElement el : sites) {
         if (!el.isJsonObject()) continue;
         JsonObject site = el.getAsJsonObject();
-        String api = site.has("api") && site.get("api").isJsonPrimitive() ? site.get("api").getAsString() : "";
-        int type = site.has("type") && site.get("type").isJsonPrimitive() ? site.get("type").getAsInt() : 1;
-        String targetUrl = null; boolean binary = false;
-        if (type == 0 || type == 1 || type == 4) {
-          targetUrl = absolute(api);
-          if (targetUrl != null) targetUrl = appendAcList(targetUrl);
-        }
-        if (targetUrl == null && site.has("ext")) targetUrl = firstUrl(site.get("ext"));
-        if (targetUrl == null) targetUrl = absolute(api);
-        if (targetUrl == null && type == 3) { targetUrl = firstUrl(site.get("jar")); if (targetUrl == null) targetUrl = spider; binary = true; }
-        JsonObject checked = new JsonObject();
-        checked.add("site", site);
-        if (targetUrl == null) {
-          checked.addProperty("available", false); checked.addProperty("error", "该站点没有可独立检测的网络地址");
-        } else {
-          JsonObject p = probe(targetUrl, binary);
-          checked.add("check", p); checked.addProperty("available", p.get("available").getAsBoolean());
-        }
-        candidates.add(checked);
+        siteFutures.add(SITE_POOL.submit(() -> {
+          String api = site.has("api") && site.get("api").isJsonPrimitive() ? site.get("api").getAsString() : "";
+          int type = site.has("type") && site.get("type").isJsonPrimitive() ? site.get("type").getAsInt() : 1;
+          String targetUrl = null; boolean binary = false;
+          if (type == 0 || type == 1 || type == 4) {
+            targetUrl = absolute(api);
+            if (targetUrl != null) targetUrl = appendAcList(targetUrl);
+          }
+          if (targetUrl == null && site.has("ext")) targetUrl = firstUrl(site.get("ext"));
+          if (targetUrl == null) targetUrl = absolute(api);
+          if (targetUrl == null && type == 3) { targetUrl = firstUrl(site.get("jar")); if (targetUrl == null) targetUrl = spider; binary = true; }
+          JsonObject checked = new JsonObject();
+          checked.add("site", site);
+          if (targetUrl == null) {
+            checked.addProperty("available", false); checked.addProperty("error", "该站点没有可独立检测的网络地址");
+          } else {
+            JsonObject p = probe(targetUrl, binary);
+            checked.add("check", p); checked.addProperty("available", p.get("available").getAsBoolean());
+          }
+          return checked;
+        }));
       }
-      for (JsonObject c : candidates) sitesOut.add(c);
+      for (Future<JsonObject> future : siteFutures) {
+        JsonObject checked = future.get();
+        candidates.add(checked); sitesOut.add(checked);
+        int done = SITE_DONE.incrementAndGet();
+        if (done % 25 == 0) System.err.println("[站点进度] 已完成 " + done + " 个站点检测");
+      }
       long good = candidates.stream().filter(x -> x.get("available").getAsBoolean()).count();
       out.addProperty("available", good > 0);
       out.addProperty("site_total", candidates.size());
@@ -147,8 +167,13 @@ public class SiteChecker {
       List<Future<JsonObject>> futures = new ArrayList<>();
       for (JsonElement e : targets) futures.add(pool.submit(() -> checkLine(e.getAsJsonObject())));
       JsonArray result = new JsonArray();
-      for (Future<JsonObject> f : futures) result.add(f.get());
+      int completed = 0;
+      for (Future<JsonObject> f : futures) {
+        JsonObject line = f.get(); result.add(line);
+        completed++;
+        System.err.println("[线路进度] " + completed + "/" + targets.size() + " " + line.get("name").getAsString() + " · " + line.get("url").getAsString());
+      }
       System.out.println(GSON.toJson(result));
-    } finally { pool.shutdownNow(); }
+    } finally { pool.shutdownNow(); SITE_POOL.shutdownNow(); }
   }
 }
