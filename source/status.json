@@ -1,9 +1,9 @@
 {
   "updated_at_beijing": "2026-12-02 13:24:35",
-  "source_count": 49,
-  "line_count": 67,
+  "source_count": 46,
+  "line_count": 64,
   "available_count": 64,
-  "unavailable_count": 3,
+  "unavailable_count": 0,
   "sources": [
     {
       "id": "fantaiying",
@@ -183,18 +183,6 @@
       "best_url": "https://ztha.top/TVBox/thdjk.json"
     },
     {
-      "id": "xinghe",
-      "name": "星河",
-      "urls": [
-        "http://116.196.116.76/tv"
-      ],
-      "line_count": 1,
-      "available_count": 0,
-      "best_latency_ms": null,
-      "avg_latency_ms": null,
-      "best_url": null
-    },
-    {
       "id": "jinying",
       "name": "金鹰",
       "urls": [
@@ -300,7 +288,7 @@
       "line_count": 2,
       "available_count": 2,
       "best_latency_ms": 498,
-      "avg_latency_ms": 588,
+      "avg_latency_ms": 589,
       "best_url": "https://jihulab.com/bhjk1/vip/-/raw/main/vip.json"
     },
     {
@@ -340,18 +328,6 @@
       "best_url": "https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json"
     },
     {
-      "id": "kongkong",
-      "name": "空空",
-      "urls": [
-        "https://kong88.dpdns.org/4k.json"
-      ],
-      "line_count": 1,
-      "available_count": 0,
-      "best_latency_ms": null,
-      "avg_latency_ms": null,
-      "best_url": null
-    },
-    {
       "id": "niaoshu",
       "name": "鸟叔",
       "urls": [
@@ -386,18 +362,6 @@
       "best_latency_ms": 230,
       "avg_latency_ms": 230,
       "best_url": "https://3043.kstore.space/bhvip/bh/bh.json"
-    },
-    {
-      "id": "nianxin",
-      "name": "念心",
-      "urls": [
-        "https://pz.nxpz.xyz/tvbox/nx.json"
-      ],
-      "line_count": 1,
-      "available_count": 0,
-      "best_latency_ms": null,
-      "avg_latency_ms": null,
-      "best_url": null
     },
     {
       "id": "laoliu",
@@ -1188,36 +1152,6 @@
       "available": true,
       "line_no": 1,
       "rank": 64
-    },
-    {
-      "name": "空空",
-      "url": "https://kong88.dpdns.org/4k.json",
-      "latency_ms": null,
-      "status_code": null,
-      "available": false,
-      "error": "HTTPSConnectionPool(host='kong88.dpdns.org', port=443): Max retries exceeded with url: /4k.json (Caused by NameResolutio",
-      "line_no": 1,
-      "rank": null
-    },
-    {
-      "name": "念心",
-      "url": "https://pz.nxpz.xyz/tvbox/nx.json",
-      "latency_ms": null,
-      "status_code": null,
-      "available": false,
-      "error": "HTTPSConnectionPool(host='5744422763.channelpl.com', port=443): Max retries exceeded with url: /?d=nxpz.xyz (Caused by S",
-      "line_no": 1,
-      "rank": null
-    },
-    {
-      "name": "星河",
-      "url": "http://116.196.116.76/tv",
-      "latency_ms": null,
-      "status_code": null,
-      "available": false,
-      "error": "HTTPConnectionPool(host='116.196.116.76', port=80): Max retries exceeded with url: /tv (Caused by ConnectTimeoutError(<H",
-      "line_no": 1,
-      "rank": null
     }
   ]
 }
