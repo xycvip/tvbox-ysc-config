@@ -4,6 +4,7 @@
 import json
 import re
 import subprocess
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -59,16 +60,31 @@ def ms(value):
 def run_okhttp(targets):
     if not CHECKER_JAR.exists():
         raise RuntimeError(f"找不到 OkHttp 检测器：{CHECKER_JAR}")
-    completed = subprocess.run(
-        ["java", "-jar", str(CHECKER_JAR)],
-        input=json.dumps(targets, ensure_ascii=False),
-        text=True, encoding="utf-8", capture_output=True, timeout=20 * 60,
-        check=True,
-    )
+    print(f"开始检测 {len(targets)} 条线路；每个站源只抽取首条线路检测站点，其余线路只检测配置可访问性。", flush=True)
+    with tempfile.TemporaryFile(mode="w+b") as stdout_file:
+        process = subprocess.Popen(
+            ["java", "-jar", str(CHECKER_JAR)],
+            stdin=subprocess.PIPE, stdout=stdout_file, stderr=subprocess.PIPE,
+            text=True, encoding="utf-8",
+        )
+        try:
+            process.stdin.write(json.dumps(targets, ensure_ascii=False))
+            process.stdin.close()
+            for message in process.stderr:
+                print(message.rstrip(), flush=True)
+            return_code = process.wait(timeout=20 * 60)
+        except Exception:
+            process.kill()
+            process.wait()
+            raise
+        if return_code != 0:
+            raise RuntimeError(f"OkHttp 检测器退出异常，代码：{return_code}")
+        stdout_file.seek(0)
+        output = stdout_file.read().decode("utf-8")
     try:
-        result = json.loads(completed.stdout)
+        result = json.loads(output)
     except json.JSONDecodeError as exc:
-        raise RuntimeError("OkHttp 检测器没有返回有效 JSON：" + completed.stdout[-1000:]) from exc
+        raise RuntimeError("OkHttp 检测器没有返回有效 JSON：" + output[-1000:]) from exc
     if not isinstance(result, list) or len(result) != len(targets):
         raise RuntimeError("OkHttp 检测结果数量与待检测线路数量不一致")
     return result
@@ -79,9 +95,9 @@ def build_readme(data, checked_at):
     lines = data["lines"]
     source_total = len(sources)
     line_total = len(lines)
-    site_total = sum(x.get("site_total", 0) for x in lines)
-    site_available = sum(x.get("site_available", 0) for x in lines)
-    site_failed = sum(x.get("site_failed", 0) for x in lines)
+    site_total = sum(x.get("site_total", 0) for x in sources)
+    site_available = sum(x.get("site_available", 0) for x in sources)
+    site_failed = sum(x.get("site_failed", 0) for x in sources)
     site_rate = round(site_available * 100 / site_total) if site_total else 0
 
     stats_table = (
@@ -102,12 +118,14 @@ def build_readme(data, checked_at):
         for line in own:
             good = line.get("site_available", 0)
             bad = line.get("site_failed", 0)
+            detail = (f'🟢 {good} 可用<br>🔴 {bad} 失效'
+                      if line.get("site_checked") else '仅检测线路配置可访问性')
             line_rows.append(
                 '<tr><td>'
                 f'<strong>线路 {line.get("line_no", 1)}</strong><br>'
                 f'<a href="{line["url"]}">打开线路 ↗</a>'
                 '</td><td align="right">'
-                f'🟢 {good} 可用<br>🔴 {bad} 失效'
+                f'{detail}'
                 '</td></tr>'
             )
         details = (
@@ -145,13 +163,13 @@ def build_readme(data, checked_at):
         "",
         "## 📡 各站源详情",
         "",
-        "每个站源统计其有效线路内的站点。失效站点只标记、不删除；只有整条线路没有任何可用站点时，才会从结果中淘汰。",
+        "每个站源只抽取一条代表线路检测内部站点，避免镜像线路重复计数；其余线路只检测配置地址是否可访问。失效站点只标记、不删除。",
         "",
         *cards,
         "",
         "## 🧭 检测说明",
         "",
-        "- 使用 OkHttp 请求线路配置，并逐个检测配置中的站点接口；不是只看线路 JSON 地址能否返回 HTTP 200。",
+        "- 使用 OkHttp 请求线路配置，并并发检测代表线路中的站点接口；不是只看线路 JSON 地址能否返回 HTTP 200。",
         "- 站点保留原样，只记录可用/失效状态；单条线路至少有一个可用站点才会保留。",
         "- 完全失效的线路不会写入最终站源列表；没有任何有效线路的站源也不会显示。",
         "- 牛二与王二小合并，统一显示为「王二小」。",
@@ -203,7 +221,11 @@ def main():
         sources.append({"id": item["id"], "name": item["name"], "urls": ordered})
 
     targets = [
-        {"name": source["name"], "url": url, "line_no": index}
+        {
+            "name": source["name"], "url": url, "line_no": index,
+            # 同一站源可能有多个镜像/备用线路，只对首条（优先主线路）检测站点，避免重复统计。
+            "check_sites": index == 1,
+        }
         for source in sources for index, url in enumerate(source["urls"], 1)
     ]
     checks = run_okhttp(targets)
@@ -218,7 +240,13 @@ def main():
     for source in sources:
         own = sorted(checks_by_source.get(source["name"], []), key=lambda x: x.get("line_no", 999))
         # 只淘汰整条线路无可用站点的线路；线路中的失效站点仍保留在状态数据中。
-        live = [x for x in own if x.get("available") and x.get("site_available", 0) > 0]
+        # 代表线路必须至少有一个可用站点；同源其他镜像线路只需配置地址可访问。
+        live = [
+            x for x in own
+            if x.get("available") and (
+                not x.get("site_checked") or x.get("site_available", 0) > 0
+            )
+        ]
         if not live:
             continue
         source_lines = []
@@ -228,9 +256,11 @@ def main():
             kept_lines.append(line)
         source["urls"] = [x["url"] for x in source_lines]
         source["line_count"] = len(source_lines)
-        source["site_total"] = sum(x.get("site_total", 0) for x in source_lines)
-        source["site_available"] = sum(x.get("site_available", 0) for x in source_lines)
-        source["site_failed"] = sum(x.get("site_failed", 0) for x in source_lines)
+        sampled = next((x for x in source_lines if x.get("site_checked")), None)
+        source["site_total"] = sampled.get("site_total", 0) if sampled else 0
+        source["site_available"] = sampled.get("site_available", 0) if sampled else 0
+        source["site_failed"] = sampled.get("site_failed", 0) if sampled else 0
+        source["site_sample_url"] = sampled.get("url") if sampled else None
         kept_sources.append(source)
 
     api_result = [
@@ -255,7 +285,7 @@ def main():
     print(f"上游记录：{len(rows)}")
     print(f"保留站源：{len(kept_sources)}")
     print(f"保留线路：{len(kept_lines)}（整条线路无可用站点才淘汰）")
-    print(f"站点：可用 {status['site_available']}，失效 {status['site_failed']}（失效站点仍保留）")
+    print(f"站点：可用 {status['site_available']}，失效 {status['site_failed']}（每个站源仅统计一条代表线路，失效站点仍保留）")
     print(f"更新时间（北京时间）：{checked_at}")
 
 
