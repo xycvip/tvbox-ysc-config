@@ -247,8 +247,6 @@ def main():
         seen_ids[item["id"]] = record
         result.append(record)
 
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
     targets = [
         {"name": source["name"], "url": url, "line_no": index}
         for source in result for index, url in enumerate(source["urls"], 1)
@@ -265,41 +263,57 @@ def main():
             checks.append(item)
 
     checked_at = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
-    available = [x for x in checks if x["available"]]
-    line_total = len(checks)
+    # 只保留 HTTP 200-399 的可用线路；完全失效的站源整体剔除。
+    available_checks = [x for x in checks if x["available"] and x.get("status_code") is not None and 200 <= x["status_code"] < 400]
+    filtered_sources = []
+    filtered_checks = []
     for source in result:
-        own = [x for x in checks if x["name"] == source["name"]]
-        good = [x for x in own if x["available"] and x["latency_ms"] is not None]
+        own = sorted(
+            [x for x in available_checks if x["name"] == source["name"]],
+            key=lambda x: x["line_no"],
+        )
+        if not own:
+            continue
+        source["urls"] = [x["url"] for x in own]
         source["line_count"] = len(own)
-        source["available_count"] = len(good)
-        source["best_latency_ms"] = min((x["latency_ms"] for x in good), default=None)
-        source["avg_latency_ms"] = round(sum(x["latency_ms"] for x in good) / len(good)) if good else None
-        best = min(good, key=lambda x: x["latency_ms"], default=None)
-        source["best_url"] = best["url"] if best else None
+        source["available_count"] = len(own)
+        source["best_latency_ms"] = min(x["latency_ms"] for x in own)
+        source["avg_latency_ms"] = round(sum(x["latency_ms"] for x in own) / len(own))
+        best = min(own, key=lambda x: x["latency_ms"])
+        source["best_url"] = best["url"]
+        filtered_sources.append(source)
+        for line_no, item in enumerate(own, 1):
+            item["line_no"] = line_no
+            filtered_checks.append(item)
 
-    checks.sort(key=lambda x: (not x["available"], x["latency_ms"] if x["latency_ms"] is not None else 10**9))
-    for rank, item in enumerate([x for x in checks if x["available"]], 1):
+    result = filtered_sources
+    checks = sorted(filtered_checks, key=lambda x: x["latency_ms"])
+    for rank, item in enumerate(checks, 1):
         item["rank"] = rank
-    for item in checks:
-        if not item["available"]:
-            item["rank"] = None
+
+    # 订阅文件只写入可用站源和可用线路，字段保持 id/name/urls。
+    api_result = [
+        {"id": source["id"], "name": source["name"], "urls": source["urls"]}
+        for source in result
+    ]
+    OUT.write_text(json.dumps(api_result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
     status = {
         "updated_at_beijing": checked_at,
         "source_count": len(result),
-        "line_count": line_total,
-        "available_count": len(available),
-        "unavailable_count": line_total - len(available),
+        "line_count": len(checks),
+        "available_count": len(checks),
+        "unavailable_count": 0,
         "sources": result,
         "lines": checks,
     }
-    STATUS_OUT.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    STATUS_OUT.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     README.write_text(build_readme(status, checked_at), encoding="utf-8")
 
     print(f"原始记录：{len(rows)}")
     print(f"收录站源：{len(result)}")
-    print(f"收录线路：{line_total}")
-    print(f"可用线路：{len(available)}")
+    print(f"收录线路：{len(checks)}")
+    print("失效线路：已过滤，不写入订阅")
     print(f"更新时间（北京时间）：{checked_at}")
 
 
