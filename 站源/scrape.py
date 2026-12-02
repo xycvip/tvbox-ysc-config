@@ -1,165 +1,193 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""采集江江 TVBox 页面中的中文单仓源，并探测动态详情接口。"""
+"""采集江江 TVBox 中文单仓及每条线路的接口统计。"""
 import json
 import re
 import sys
-from datetime import datetime
-from html.parser import HTMLParser
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote
 
 import requests
 
-ROOT = Path(__file__).resolve().parent
-PAGE_URL = "https://tv.xn--9swa.com/api.php"
+BASE = "https://tv.xn--9swa.com/"
+LIST_URL = BASE + "data.php?f=api"
+STAT_URL = BASE + "apistat.php?u="
+OUT = Path(__file__).resolve().parent / "单仓源.json"
+SUMMARY = Path(__file__).resolve().parent / "采集摘要.json"
+CN_RE = re.compile(r"[\u4e00-\u9fff]")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/json,*/*",
+    "Accept": "application/json,text/plain,*/*",
+    "Referer": BASE + "api.php",
 }
-TIMEOUT = 25
-CN_RE = re.compile(r"[\u4e00-\u9fff]")
-API_RE = re.compile(r"""(?:(?:https?:)?//[^\s"'<>]+|/[^\s"'<>]+)""", re.I)
+CST = timezone(timedelta(hours=8))
 
 
-class PageProbe(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.scripts = []
-        self.links = []
-        self.inline_scripts = []
-        self._script = False
-        self._script_src = None
-        self._script_text = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag.lower() == "script":
-            self._script = True
-            self._script_src = attrs.get("src")
-            self._script_text = []
-        if tag.lower() in ("a", "link") and attrs.get("href"):
-            self.links.append({"tag": tag, "href": attrs["href"], "text": ""})
-
-    def handle_data(self, data):
-        if self._script:
-            self._script_text.append(data)
-
-    def handle_endtag(self, tag):
-        if tag.lower() == "script" and self._script:
-            if self._script_src:
-                self.scripts.append(self._script_src)
-            text = "".join(self._script_text).strip()
-            if text:
-                self.inline_scripts.append(text)
-            self._script = False
-            self._script_src = None
-            self._script_text = []
+def now_cst():
+    return datetime.now(CST).isoformat(timespec="seconds")
 
 
-def dump_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def group_key(title):
+    s = str(title).strip()
+    s = re.sub(r"[- _]?(备用|备份|备)\s*\d*$", "", s)
+    s = re.sub(r"[- _]?备[一二三四五]$", "", s)
+    s = re.sub(r"[- _]?(主站|主)$", "", s)
+    if "-" in s:
+        s = s.split("-", 1)[0].strip() or s
+    s = re.sub(r"(专线|线路)\s*\d+$", "", s)
+    return s.strip()
+
+
+def line_label(title, brand):
+    suffix = str(title)[len(brand):]
+    suffix = re.sub(r"^[\s\-–—_·/|]+", "", suffix).strip()
+    return suffix or "默认线路"
+
+
+def classify_lines(lines):
+    # 网站明确标注主/主站时，以明确主线路为准；否则保留源列表第一条为默认主线路。
+    explicit = [i for i, x in enumerate(lines) if re.search(r"(?:^|[- _])主(?:站)?$", x["source_name"])]
+    primary_index = explicit[0] if explicit else 0
+    for i, line in enumerate(lines):
+        line["is_primary"] = i == primary_index
+        line["role"] = "主" if i == primary_index else "备用"
+    return primary_index
+
+
+def get_json(session, url, label, retries=2):
+    last_error = None
+    for attempt in range(retries + 1):
+        try:
+            response = session.get(url, timeout=(15, 75))
+            response.raise_for_status()
+            data = response.json()
+            if not isinstance(data, dict):
+                raise ValueError("返回内容不是 JSON 对象")
+            return data
+        except Exception as exc:
+            last_error = str(exc)
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    return {"ok": False, "error": last_error, "_request": label}
+
+
+def fetch_stats(url):
+    with requests.Session() as session:
+        session.headers.update(HEADERS)
+        result = get_json(session, STAT_URL + quote(url, safe=""), url)
+        return url, result
 
 
 def main():
-    now = datetime.now().astimezone().isoformat(timespec="seconds")
     session = requests.Session()
     session.headers.update(HEADERS)
-    response = session.get(PAGE_URL, timeout=TIMEOUT)
+    response = session.get(LIST_URL, timeout=(15, 45))
     response.raise_for_status()
-    response.encoding = response.apparent_encoding or "utf-8"
-    html = response.text
+    payload = response.json()
+    source_rows = payload.get("single")
+    if not isinstance(source_rows, list):
+        raise RuntimeError("data.php?f=api 未返回 single 数组")
 
-    parser = PageProbe()
-    parser.feed(html)
+    groups = {}
+    chinese_line_count = 0
+    for row in source_rows:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        source_name, url = str(row[0]).strip(), str(row[1]).strip()
+        if not CN_RE.search(source_name) or not url:
+            continue
+        chinese_line_count += 1
+        brand = group_key(source_name)
+        groups.setdefault(brand, []).append({
+            "source_name": source_name,
+            "label": line_label(source_name, brand),
+            "url": url,
+        })
 
-    script_urls = [urljoin(PAGE_URL, item) for item in parser.scripts]
-    api_candidates = set()
-    for text in parser.inline_scripts:
-        for match in API_RE.findall(text):
-            candidate = match.rstrip(");,")
-            if any(token in candidate.lower() for token in ("api", "json", "source", "detail", "interface")):
-                api_candidates.add(urljoin(PAGE_URL, candidate))
-    for script_url in script_urls:
-        try:
-            js = session.get(script_url, timeout=TIMEOUT)
-            if not js.ok:
-                continue
-            for match in API_RE.findall(js.text):
-                candidate = match.rstrip(");,")
-                if any(token in candidate.lower() for token in ("api", "json", "source", "detail", "interface")):
-                    api_candidates.add(urljoin(script_url, candidate))
-        except requests.RequestException as exc:
-            print(f"[脚本探测失败] {script_url}: {exc}")
+    # 每条主/备用线路分别查询统计，避免把备用地址的统计误套到主线路上。
+    urls = list(dict.fromkeys(line["url"] for rows in groups.values() for line in rows))
+    print(f"[列表] 原始单仓线路 {len(source_rows)} 条；中文线路 {chinese_line_count} 条；归并后 {len(groups)} 个单仓")
+    print(f"[统计] 准备查询 {len(urls)} 个不同接口地址")
 
-    # 记录页面中所有中文文本和链接，供后续将动态卡片与详情请求精准关联。
-    visible_text = re.sub(r"<[^>]+>", " ", html)
-    visible_text = re.sub(r"\s+", " ", visible_text).strip()
-    chinese_fragments = []
-    for fragment in re.findall(r"[\u4e00-\u9fffA-Za-z0-9_·（）() -]{2,50}", visible_text):
-        fragment = fragment.strip()
-        if CN_RE.search(fragment) and fragment not in chinese_fragments:
-            chinese_fragments.append(fragment)
+    stats_by_url = {}
+    failures = []
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetch_stats, url): url for url in urls}
+        for future in as_completed(futures):
+            url = futures[future]
+            try:
+                _, result = future.result()
+            except Exception as exc:
+                result = {"ok": False, "error": str(exc)}
+            stats_by_url[url] = result
+            if not result.get("ok"):
+                failures.append({"url": url, "error": result.get("error", "统计失败")})
+            print(f"[统计] {'成功' if result.get('ok') else '失败'} {url}")
 
-    discovery = {
-        "source_page": PAGE_URL,
-        "checked_at": now,
-        "http_status": response.status_code,
-        "page_title": re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S).group(1).strip()
-                      if re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) else "",
-        "script_urls": script_urls,
-        "api_candidates": sorted(api_candidates),
-        "links": parser.links,
-        "chinese_text_candidates": chinese_fragments,
-        "note": "本文件是接口探测记录；需确认详情接口后再生成完整单仓数据，不会将未识别字段或统计数猜测填入正式数据。",
+    items = []
+    success_lines = 0
+    for brand, lines in groups.items():
+        primary_index = classify_lines(lines)
+        for line in lines:
+            stats = stats_by_url.get(line["url"], {"ok": False, "error": "未取得统计"})
+            line["stats"] = {
+                "ok": bool(stats.get("ok")),
+                "kind": stats.get("kind"),
+                "site_count": stats.get("sites"),
+                "live_count": stats.get("lives"),
+                "cloud_count": stats.get("pan"),
+                "fetch_timestamp": stats.get("fetch"),
+                "captured_at": datetime.fromtimestamp(int(stats["fetch"]), CST).isoformat(timespec="seconds")
+                               if stats.get("fetch") else None,
+                "error": stats.get("error") if not stats.get("ok") else None,
+                "raw": stats,
+            }
+            if stats.get("ok"):
+                success_lines += 1
+
+        primary = lines[primary_index]
+        items.append({
+            "name": brand,
+            "main_url": primary["url"],
+            "backup_urls": [line["url"] for i, line in enumerate(lines) if i != primary_index],
+            "site_count": primary["stats"]["site_count"],
+            "live_count": primary["stats"]["live_count"],
+            "cloud_count": primary["stats"]["cloud_count"],
+            "captured_at": primary["stats"]["captured_at"],
+            "lines": lines,
+            "raw_source_rows": [[line["source_name"], line["url"]] for line in lines],
+        })
+
+    captured_at = now_cst()
+    output = {
+        "source": {
+            "page": BASE + "api.php",
+            "list_api": LIST_URL,
+            "stats_api": STAT_URL + "{url_encoded}",
+        },
+        "captured_at": captured_at,
+        "filter": "只收录名称中至少含一个汉字的单仓",
+        "summary": {
+            "source_line_count": len(source_rows),
+            "chinese_line_count": chinese_line_count,
+            "unique_single_count": len(items),
+            "stats_success_count": success_lines,
+            "stats_failure_count": len(urls) - sum(1 for x in stats_by_url.values() if x.get("ok")),
+        },
+        "items": items,
+        "failed_stats": failures,
     }
-    dump_json(ROOT / "discovery.json", discovery)
+    OUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    SUMMARY.write_text(json.dumps(output["summary"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # 若网站直接在 HTML 中输出完整单仓卡片，先保留可识别的统计字段。
-    # 若卡片由前端异步加载，discovery.json 会提供脚本及接口线索供下一步定位。
-    cards = []
-    for match in re.finditer(r"(?is)<([a-z0-9]+)([^>]*(?:class|id)=['\"][^'\"]*(?:card|item|source|api)[^'\"]*['\"][^>]*)>(.*?)</\1>", html):
-        block = match.group(0)
-        text = re.sub(r"<[^>]+>", " ", block)
-        text = re.sub(r"\s+", " ", text).strip()
-        if not CN_RE.search(text):
-            continue
-        name_match = re.search(r"[\u4e00-\u9fff][\u4e00-\u9fffA-Za-z0-9·（）()_-]{0,24}", text)
-        if not name_match:
-            continue
-        counts = {}
-        for label in ("站点", "直播", "网盘"):
-            count_match = re.search(r"(\d+)\s*" + label, text)
-            counts[label] = int(count_match.group(1)) if count_match else None
-        urls = re.findall(r"""(?:href|data-url|data-src)=['\"]([^'\"]+)['\"]""", block, re.I)
-        cards.append({
-            "name": name_match.group(0).strip(),
-            "urls": [urljoin(PAGE_URL, item) for item in urls],
-            "site_count": counts["站点"],
-            "live_count": counts["直播"],
-            "cloud_count": counts["网盘"],
-            "raw_text": text,
-            "captured_at": now,
-        })
-
-    if cards:
-        # 以名称和链接去重，避免卡片嵌套导致重复记录。
-        unique = {}
-        for card in cards:
-            key = (card["name"], tuple(card["urls"]))
-            unique[key] = card
-        dump_json(ROOT / "单仓源.json", {
-            "source": PAGE_URL,
-            "captured_at": now,
-            "filter": "名称包含至少一个汉字",
-            "count": len(unique),
-            "items": list(unique.values()),
-        })
-        print(f"[完成] 页面静态识别到 {len(unique)} 条中文单仓卡片")
-    else:
-        print("[待定位] 页面 HTML 未包含可确认的完整详情卡片，已保存 discovery.json")
-        print(f"[探测] script={len(script_urls)}，API 候选={len(api_candidates)}，中文文本片段={len(chinese_fragments)}")
-        print("需要根据 discovery.json 中的脚本/API 线索定位点击详情时的真实请求，再补齐备用源及统计字段。")
+    print("\n========== 采集汇总 ==========")
+    print(json.dumps(output["summary"], ensure_ascii=False))
+    print(f"[输出] {OUT}")
+    if not success_lines:
+        raise RuntimeError("所有统计请求均失败；已输出线路清单和失败原因，但不应发布为完整统计数据")
 
 
 if __name__ == "__main__":
