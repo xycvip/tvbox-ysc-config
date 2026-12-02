@@ -1,15 +1,5 @@
 [
   {
-    "id": "fantaiying",
-    "name": "饭太硬",
-    "urls": [
-      "http://www.饭太硬.cc/tv",
-      "http://www.饭太硬.net/tv",
-      "http://fty.888484.xyz/tv",
-      "http://fty.333232.xyz/tv"
-    ]
-  },
-  {
     "id": "dongmancheng",
     "name": "动漫城",
     "urls": [
@@ -17,18 +7,10 @@
     ]
   },
   {
-    "id": "daozhang",
-    "name": "道长",
-    "urls": [
-      "https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json"
-    ]
-  },
-  {
     "id": "baohe",
     "name": "宝盒",
     "urls": [
       "http://宝盒接口.top",
-      "https://3043.kstore.space/bhvip/bh/bh2.json",
       "https://raw.githubusercontent.com/guot55/yg/main/box原.json"
     ]
   },
@@ -38,28 +20,8 @@
     "urls": [
       "https://9280.kstore.space/newwex.json",
       "https://9280.kstore.vip/newwex.json",
-      "https://9280.kstore.space/wex.json"
-    ]
-  },
-  {
-    "id": "nanfeng",
-    "name": "南风",
-    "urls": [
-      "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
-    ]
-  },
-  {
-    "id": "cainisi",
-    "name": "菜妮丝",
-    "urls": [
-      "https://tv.菜妮丝.top"
-    ]
-  },
-  {
-    "id": "xiaohe",
-    "name": "小盒",
-    "urls": [
-      "http://xhztv.top/xhz"
+      "https://9280.kstore.space/wex.json",
+      "https://9280.kstore.vip/wex.json"
     ]
   },
   {
@@ -91,39 +53,10 @@
     ]
   },
   {
-    "id": "xiaohuban",
-    "name": "小虎斑",
-    "urls": [
-      "http://hb.小虎斑.site:25252/仅供测试"
-    ]
-  },
-  {
-    "id": "tinghao",
-    "name": "挺好",
-    "urls": [
-      "https://ztha.top/TVBox/thdjk.json",
-      "http://ztha.top/TVBox/GYCK.json"
-    ]
-  },
-  {
-    "id": "jinying",
-    "name": "金鹰",
-    "urls": [
-      "http://550.3vcn.work/wdjyys.json"
-    ]
-  },
-  {
     "id": "huanyuxuan",
     "name": "环宇轩",
     "urls": [
       "http://cnmb.cc.cd/jk/xnf.json"
-    ]
-  },
-  {
-    "id": "lvcha",
-    "name": "绿茶",
-    "urls": [
-      "http://550.3vcn.work/cbh.json"
     ]
   },
   {
@@ -148,13 +81,6 @@
     ]
   },
   {
-    "id": "shenghan",
-    "name": "胜寒",
-    "urls": [
-      "https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json"
-    ]
-  },
-  {
     "id": "yinyue",
     "name": "音乐",
     "urls": [
@@ -170,24 +96,10 @@
     ]
   },
   {
-    "id": "shaoer",
-    "name": "少儿",
-    "urls": [
-      "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
-    ]
-  },
-  {
     "id": "duomi",
     "name": "多咪",
     "urls": [
       "https://d.kstore.dev/download/4071/api/api.json"
-    ]
-  },
-  {
-    "id": "tianshen",
-    "name": "天神",
-    "urls": [
-      "https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json"
     ]
   },
   {
@@ -205,20 +117,6 @@
     ]
   },
   {
-    "id": "yueguang",
-    "name": "月光",
-    "urls": [
-      "https://3043.kstore.space/bhvip/bh/bh.json"
-    ]
-  },
-  {
-    "id": "laoliu",
-    "name": "老刘",
-    "urls": [
-      "https://raw.liucn.cc/box/m.json"
-    ]
-  },
-  {
     "id": "hezimi",
     "name": "盒子迷",
     "urls": [
@@ -233,31 +131,10 @@
     ]
   },
   {
-    "id": "kunge",
-    "name": "坤哥",
-    "urls": [
-      "https://jihulab.com/kgsp/tv/raw/box/666.json"
-    ]
-  },
-  {
-    "id": "duoduo",
-    "name": "多多",
-    "urls": [
-      "https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json"
-    ]
-  },
-  {
     "id": "qieziku",
     "name": "茄子库",
     "urls": [
       "https://700sjro44343.vicp.fun/eggp/qzku/tv.json"
-    ]
-  },
-  {
-    "id": "hecheng",
-    "name": "荷城",
-    "urls": [
-      "https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json"
     ]
   },
   {
@@ -268,31 +145,10 @@
     ]
   },
   {
-    "id": "woniu",
-    "name": "蜗牛",
-    "urls": [
-      "https://tv.蜗牛.top/svip"
-    ]
-  },
-  {
-    "id": "longmen",
-    "name": "龙门",
-    "urls": [
-      "https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json"
-    ]
-  },
-  {
     "id": "nanbotu",
     "name": "南博兔",
     "urls": [
       "http://woniu.ccccocccc.cc/nbt.txt"
-    ]
-  },
-  {
-    "id": "huangjin",
-    "name": "黄金",
-    "urls": [
-      "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json"
     ]
   },
   {
@@ -307,35 +163,6 @@
     "name": "雷蒙",
     "urls": [
       "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json"
-    ]
-  },
-  {
-    "id": "aizai",
-    "name": "爱在",
-    "urls": [
-      "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json"
-    ]
-  },
-  {
-    "id": "niuer",
-    "name": "牛二",
-    "urls": [
-      "http://new.王二小放牛娃.top",
-      "http://new.999888123.xyz",
-      "http://new.999888987.xyz",
-      "https://9280.kstore.vip/newwex.json",
-      "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
-      "http://tv.999888123.xyz/",
-      "https://9280.kstore.vip/wex.json"
-    ]
-  },
-  {
-    "id": "feimao",
-    "name": "肥猫",
-    "urls": [
-      "http://肥猫.net/tv",
-      "http://hello.肥猫.net",
-      "http://肥猫.net"
     ]
   }
 ]
