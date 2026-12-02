@@ -89,59 +89,62 @@ def build_readme(data, checked_at):
     source_total = len(sources)
     line_total = len(lines)
     availability = round(len(available) * 100 / line_total) if line_total else 0
-    avg_latency = sum(x["latency_ms"] for x in available if x["latency_ms"] is not None) / max(1, len([x for x in available if x["latency_ms"] is not None]))
-    fastest = min((x["latency_ms"] for x in available if x["latency_ms"] is not None), default=None)
+    valid_latencies = [x["latency_ms"] for x in available if x["latency_ms"] is not None]
+    avg_latency = round(sum(valid_latencies) / len(valid_latencies)) if valid_latencies else None
+    fastest = min(valid_latencies, default=None)
     protected_sources = sum(1 for x in sources if x["line_count"] > 1)
     backup_total = sum(max(0, x["line_count"] - 1) for x in sources)
 
-    line_ranked = sorted(available, key=lambda x: (x["latency_ms"] is None, x["latency_ms"] or 10**9))
-    for rank, item in enumerate(line_ranked, 1):
-        item["rank"] = rank
-    for item in failed:
-        item["rank"] = None
-
+    # 排名对象是站源：先看可用率，再看最快线路和平均响应；线路数只作辅助参考。
     source_ranked = sorted(
         sources,
         key=lambda x: (
-            x["available_count"] == 0,
             -(x["available_count"] / max(1, x["line_count"])),
             x["best_latency_ms"] if x["best_latency_ms"] is not None else 10**9,
             x["avg_latency_ms"] if x["avg_latency_ms"] is not None else 10**9,
+            -x["line_count"],
+            x["name"],
         ),
     )
-    for rank, item in enumerate(source_ranked, 1):
-        item["rank"] = rank
+    line_map = {}
+    for line in lines:
+        line_map.setdefault(line["name"], []).append(line)
+    for own in line_map.values():
+        own.sort(key=lambda x: x.get("line_no", 999))
 
     badges = [
         f"![站源数量]({badge('收录站源', source_total, 'blue')})",
-        f"![线路总数]({badge('线路总数', line_total, 'informational')})",
+        f"![线路总数]({badge('可用线路', line_total, 'informational')})",
         f"![可用率]({badge('线路可用率', str(availability) + '%', 'brightgreen' if availability >= 80 else 'orange' if availability >= 50 else 'red')})",
         f"![更新时间]({badge('北京时间', checked_at, 'blueviolet')})",
     ]
     if fastest is not None:
         badges.append(f"![最快响应]({badge('最快响应', ms(fastest), 'success')})")
 
-    source_rows = []
-    for item in source_ranked:
-        best_link = f"[最快线路]({item['best_url']})" if item.get("best_url") else "暂无可用线路"
-        source_rows.append(
-            f"| {item['rank']} | **{item['name']}** | {item['available_count']}/{item['line_count']} | "
-            f"{ms(item['best_latency_ms'])} | {ms(item['avg_latency_ms'])} | {best_link} |"
+    source_cards = []
+    for rank, source in enumerate(source_ranked, 1):
+        source["rank"] = rank
+        medal = "🥇" if rank == 1 else "🥈" if rank == 2 else "🥉" if rank == 3 else f"{rank:02d}"
+        own = line_map.get(source["name"], [])
+        route_details = []
+        for line in own:
+            role = "主线路" if line.get("line_no") == 1 else f"备用线路 {line.get('line_no', 1) - 1}"
+            state = f"🟢 {ms(line.get('latency_ms'))}" if line["available"] else "🔴 连接失败"
+            route_details.append(f"- **{role}** · {state} · [打开线路]({line['url']})")
+        route_text = "\n".join(route_details) if route_details else "- 暂无可用线路"
+        source_cards.append(
+            f"<details>\n"
+            f"<summary>{medal}　<strong>{source['name']}</strong>　·　最快 {ms(source['best_latency_ms'])}　·　"
+            f"平均 {ms(source['avg_latency_ms'])}　·　{source['available_count']}/{source['line_count']} 条可用</summary>\n\n"
+            f"{route_text}\n\n"
+            f"</details>"
         )
 
-    line_rows = []
-    for item in line_ranked:
-        role = "主线路" if item.get("line_no") == 1 else f"备用 {item.get('line_no', '-') - 1}"
-        line_rows.append(
-            f"| 🏅 {item['rank']} | {item['name']} | {role} | [打开线路]({item['url']}) | "
-            f"**{ms(item['latency_ms'])}** | 🟢 可用 |"
-        )
-    for item in sorted(failed, key=lambda x: (x["name"], x.get("line_no", 0))):
-        role = "主线路" if item.get("line_no") == 1 else f"备用 {item.get('line_no', '-') - 1}"
-        code = f"HTTP {item['status_code']}" if item.get("status_code") else "连接失败"
-        line_rows.append(
-            f"| — | {item['name']} | {role} | [查看线路]({item['url']}) | — | 🔴 {code} |"
-        )
+    top_three = source_ranked[:3]
+    top_text = "　　".join(
+        f"**{['🥇','🥈','🥉'][i]} {item['name']}** · {ms(item['best_latency_ms'])}"
+        for i, item in enumerate(top_three)
+    ) if top_three else "暂无可推荐站源"
 
     return "\n".join([
         "# ✨ 江江 · 影视站源精选看板",
@@ -150,50 +153,41 @@ def build_readme(data, checked_at):
         "",
         "**好源常新，好线路常快。**",
         "",
-        "汇集优质影视站源，实时关注线路状态与响应速度。",
+        "以站源为单位精选排序，每个站源只上榜一次；线路详情收纳在站源下方。",
         "",
         "</div>",
         "",
         "  ".join(badges),
         "",
         f"> 🕒 **最近检测：** {checked_at}（北京时间）",
-        f"> 🚀 **最快线路：** {ms(fastest)}　 ·　 📈 **平均响应：** {ms(avg_latency) if available else '—'}　 ·　 🛟 **备用线路：** {backup_total} 条",
+        f"> 🚀 **最快响应：** {ms(fastest)}　 ·　 📈 **平均响应：** {ms(avg_latency)}　 ·　 🛟 **备用线路：** {backup_total} 条",
         "",
-        "## 📊 一眼看全局",
+        "## 📊 今日站源概况",
         "",
-        "| 收录站源 | 线路总数 | 当前可用 | 暂不可用 | 线路可用率 | 有备用线路的站源 |",
-        "|:---:|:---:|:---:|:---:|:---:|:---:|",
-        f"| **{source_total}** | **{line_total}** | **{len(available)}** | **{len(failed)}** | **{availability}%** | **{protected_sources}** |",
+        "| 精选站源 | 可用线路 | 备用线路 | 线路可用率 | 多线路站源 |",
+        "|:---:|:---:|:---:|:---:|:---:|",
+        f"| **{source_total}** | **{len(available)}** | **{backup_total}** | **{availability}%** | **{protected_sources}** |",
         "",
-        "## 🏆 站源综合排行榜",
+        "## 🏆 站源精选排行榜",
         "",
-        "综合参考线路可用情况、最快响应和平均响应；排名靠前的站源优先推荐。",
+        f"> 本次前三名：{top_text}",
         "",
-        "| 排名 | 站源 | 可用线路 | 最快响应 | 平均响应 | 推荐线路 |",
-        "|:---:|:---|:---:|---:|---:|:---|",
-        *source_rows,
+        "排名以站源为单位：优先比较站源线路可用率，再比较最快响应、平均响应；线路数量仅作辅助参考。同一站源不会重复占榜。",
         "",
-        "## ⚡ 全部线路速度榜",
-        "",
-        "每条线路独立检测。可用线路按响应速度从快到慢排名；不可用线路保留在末尾，方便查看。",
-        "",
-        "| 排名 | 站源 | 线路类型 | 地址 | 响应时间 | 当前状态 |",
-        "|:---:|:---|:---:|:---|---:|:---|",
-        *line_rows,
+        *source_cards,
         "",
         "## 📥 获取站源",
         "",
         "- [打开完整站源列表](https://github.com/xycvip/tvbox-ysc-config/blob/main/source/api.json)",
         "- [复制订阅直达地址](https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/source/api.json)",
         "",
-        "## 🧭 如何看懂这份榜单",
+        "## 🧭 榜单说明",
         "",
-        "- **响应时间**：从发起访问到服务器开始响应所用的时间，单位为毫秒（ms）；通常越低越快。",
-        "- **可用线路**：本次检测能够正常建立访问并收到成功响应的地址。",
-        "- **主线路 / 备用线路**：同一站源的首条地址作为主线路，其余地址作为备用线路。",
-        "- **站源排名**：优先考虑可用线路比例，再参考最快响应和平均响应，不只看某一条线路的偶然速度。",
-        "- **实际体验**：检测来自自动检测环境。你所在地区、运营商和设备不同，实际速度可能不同；地址可访问也不代表每个影视资源都一定能播放。",
-        "- **检测时间**：每次自动更新后重新检测，排名和状态随结果刷新。",
+        "- **站源排名**：一个站源只占一个名次，不按单条线路拆分排名。",
+        "- **线路详情**：展开站源即可查看它的主线路、备用线路和各自响应时间。",
+        "- **过滤规则**：连接失败、超时、域名无法解析或返回非成功状态的线路，不写入订阅；全部线路失效的站源整体移除。",
+        "- **响应时间**：从发起访问到服务器开始响应的时间，单位为毫秒（ms），通常越低越快。",
+        "- **实际体验**：检测来自自动检测环境，不同地区、运营商和设备的实际速度可能不同。",
         "",
         "---",
         "",
@@ -204,7 +198,6 @@ def build_readme(data, checked_at):
         "</div>",
         "",
     ])
-
 
 def main():
     response = requests.get(LIST_URL, headers=HEADERS, timeout=(15, 45))
