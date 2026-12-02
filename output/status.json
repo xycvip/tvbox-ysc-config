@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 01:04:39",
+  "updated_at": "2026-12-02 10:37:58",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -72,15 +72,15 @@
       "output_url": "http://www.英格里希嗷呜.top/tv"
     },
     {
-      "id": "niuhu",
-      "name": "牛虎",
+      "id": "baohe",
+      "name": "宝盒",
       "ok": true,
-      "used_url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json",
+      "used_url": "http://宝盒接口.top",
       "error": null,
       "source_urls": [
-        "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json"
+        "http://宝盒接口.top"
       ],
-      "output_url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json"
+      "output_url": "http://宝盒接口.top"
     },
     {
       "id": "xiaoma",
