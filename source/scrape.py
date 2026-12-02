@@ -289,7 +289,7 @@ def main():
         {"id": source["id"], "name": source["name"], "urls": source["urls"]}
         for source in result
     ]
-    OUT.write_text(json.dumps(api_result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(api_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     status = {
         "updated_at_beijing": checked_at,
@@ -300,7 +300,7 @@ def main():
         "sources": result,
         "lines": checks,
     }
-    STATUS_OUT.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    STATUS_OUT.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     README.write_text(build_readme(status, checked_at), encoding="utf-8")
 
     print(f"原始记录：{len(rows)}")
