@@ -107,13 +107,6 @@
     ]
   },
   {
-    "id": "xinghe",
-    "name": "星河",
-    "urls": [
-      "http://116.196.116.76/tv"
-    ]
-  },
-  {
     "id": "jinying",
     "name": "金鹰",
     "urls": [
@@ -199,13 +192,6 @@
     ]
   },
   {
-    "id": "kongkong",
-    "name": "空空",
-    "urls": [
-      "https://kong88.dpdns.org/4k.json"
-    ]
-  },
-  {
     "id": "niaoshu",
     "name": "鸟叔",
     "urls": [
@@ -224,13 +210,6 @@
     "name": "月光",
     "urls": [
       "https://3043.kstore.space/bhvip/bh/bh.json"
-    ]
-  },
-  {
-    "id": "nianxin",
-    "name": "念心",
-    "urls": [
-      "https://pz.nxpz.xyz/tvbox/nx.json"
     ]
   },
   {
