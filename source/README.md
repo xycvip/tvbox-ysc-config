@@ -2,13 +2,13 @@
 
 > **线路状态一目了然，站点情况真实检测。**
 
-🕒 更新于 **2026-12-02 15:52:43**（北京时间）
+🕒 更新于 **2026-12-02 15:54:58**（北京时间）
 
 ## 总览
 
 **24** 个站源　·　**29** 条有效线路
 
-🟢 **525** 可用　·　🔴 **3011** 失效
+🟢 **524** 可用　·　🔴 **3012** 失效
 
 站点可用率 **15%**　▰▰▱▱▱▱▱▱▱▱
 
@@ -26,7 +26,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 26 可用 · 🔴 1 失效 · 1315 ms](https://www.yingm.cc/dm/dm.json)
+- **线路 1** · [🟢 26 可用 · 🔴 1 失效 · 1047 ms](https://www.yingm.cc/dm/dm.json)
 
 </details>
 
@@ -40,8 +40,8 @@
 
 <details><summary>线路明细 · 2 条</summary>
 
-- **线路 1** · [🟢 59 可用 · 🔴 18 失效 · 1684 ms](http://宝盒接口.top)
-- **线路 2** · [仅检测线路配置可访问性 · 384 ms](https://raw.githubusercontent.com/guot55/yg/main/box原.json)
+- **线路 1** · [🟢 59 可用 · 🔴 18 失效 · 1303 ms](http://宝盒接口.top)
+- **线路 2** · [仅检测线路配置可访问性 · 649 ms](https://raw.githubusercontent.com/guot55/yg/main/box原.json)
 
 </details>
 
@@ -55,10 +55,10 @@
 
 <details><summary>线路明细 · 4 条</summary>
 
-- **线路 1** · [🟢 95 可用 · 🔴 0 失效 · 674 ms](https://9280.kstore.space/newwex.json)
-- **线路 2** · [仅检测线路配置可访问性 · 805 ms](https://9280.kstore.vip/newwex.json)
-- **线路 3** · [仅检测线路配置可访问性 · 682 ms](https://9280.kstore.space/wex.json)
-- **线路 4** · [仅检测线路配置可访问性 · 660 ms](https://9280.kstore.vip/wex.json)
+- **线路 1** · [🟢 95 可用 · 🔴 0 失效 · 748 ms](https://9280.kstore.space/newwex.json)
+- **线路 2** · [仅检测线路配置可访问性 · 745 ms](https://9280.kstore.vip/newwex.json)
+- **线路 3** · [仅检测线路配置可访问性 · 679 ms](https://9280.kstore.space/wex.json)
+- **线路 4** · [仅检测线路配置可访问性 · 742 ms](https://9280.kstore.vip/wex.json)
 
 </details>
 
@@ -72,7 +72,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 8 可用 · 🔴 45 失效 · 124 ms](http://xhztv.top/4k.json)
+- **线路 1** · [🟢 8 可用 · 🔴 45 失效 · 273 ms](http://xhztv.top/4k.json)
 
 </details>
 
@@ -86,7 +86,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 1 可用 · 🔴 47 失效 · 10 ms](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json)
+- **线路 1** · [🟢 1 可用 · 🔴 47 失效 · 12 ms](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json)
 
 </details>
 
@@ -100,7 +100,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 3 可用 · 🔴 40 失效 · 584 ms](https://www.252035.xyz/z/FongMi.json)
+- **线路 1** · [🟢 3 可用 · 🔴 40 失效 · 619 ms](https://www.252035.xyz/z/FongMi.json)
 
 </details>
 
@@ -108,13 +108,13 @@
 
 ### 分享
 
-🟢 **69** 可用　·　🔴 **95** 失效
+🟢 **70** 可用　·　🔴 **94** 失效
 
-**1** 条线路　·　站点可用率 **42%**
+**1** 条线路　·　站点可用率 **43%**
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 69 可用 · 🔴 95 失效 · 73 ms](https://raw.githubusercontent.com/maoystv/6/main/000.json)
+- **线路 1** · [🟢 70 可用 · 🔴 94 失效 · 14 ms](https://raw.githubusercontent.com/maoystv/6/main/000.json)
 
 </details>
 
@@ -128,7 +128,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [仅检测线路配置可访问性 · 1480 ms](http://ztha.top/TVBox/GYCK.json)
+- **线路 1** · [仅检测线路配置可访问性 · 1153 ms](http://ztha.top/TVBox/GYCK.json)
 
 </details>
 
@@ -142,7 +142,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 8 可用 · 🔴 43 失效 · 763 ms](http://cnmb.cc.cd/jk/xnf.json)
+- **线路 1** · [🟢 8 可用 · 🔴 43 失效 · 1664 ms](http://cnmb.cc.cd/jk/xnf.json)
 
 </details>
 
@@ -156,7 +156,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 19 可用 · 🔴 24 失效 · 581 ms](https://11405.kstore.space/xiaye/qk4k.json)
+- **线路 1** · [🟢 19 可用 · 🔴 24 失效 · 251 ms](https://11405.kstore.space/xiaye/qk4k.json)
 
 </details>
 
@@ -170,7 +170,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 73 可用 · 🔴 48 失效 · 177 ms](https://d.kstore.dev/download/12020/t4.json)
+- **线路 1** · [🟢 73 可用 · 🔴 48 失效 · 165 ms](https://d.kstore.dev/download/12020/t4.json)
 
 </details>
 
@@ -184,7 +184,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 5 可用 · 🔴 119 失效 · 128 ms](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json)
+- **线路 1** · [🟢 5 可用 · 🔴 119 失效 · 16 ms](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json)
 
 </details>
 
@@ -198,7 +198,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 8 可用 · 🔴 8 失效 · 1789 ms](http://mzrjk.top/听歌)
+- **线路 1** · [🟢 8 可用 · 🔴 8 失效 · 1731 ms](http://mzrjk.top/听歌)
 
 </details>
 
@@ -212,8 +212,8 @@
 
 <details><summary>线路明细 · 2 条</summary>
 
-- **线路 1** · [🟢 5 可用 · 🔴 0 失效 · 542 ms](http://box.nihaohezi.com/app/hzjy.json)
-- **线路 2** · [仅检测线路配置可访问性 · 415 ms](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json)
+- **线路 1** · [🟢 5 可用 · 🔴 0 失效 · 622 ms](http://box.nihaohezi.com/app/hzjy.json)
+- **线路 2** · [仅检测线路配置可访问性 · 822 ms](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json)
 
 </details>
 
@@ -221,13 +221,13 @@
 
 ### 多咪
 
-🟢 **16** 可用　·　🔴 **68** 失效
+🟢 **14** 可用　·　🔴 **70** 失效
 
-**1** 条线路　·　站点可用率 **19%**
+**1** 条线路　·　站点可用率 **17%**
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 16 可用 · 🔴 68 失效 · 187 ms](https://d.kstore.dev/download/4071/api/api.json)
+- **线路 1** · [🟢 14 可用 · 🔴 70 失效 · 263 ms](https://d.kstore.dev/download/4071/api/api.json)
 
 </details>
 
@@ -241,7 +241,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 3 可用 · 🔴 31 失效 · 109 ms](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json)
+- **线路 1** · [🟢 3 可用 · 🔴 31 失效 · 28 ms](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json)
 
 </details>
 
@@ -255,7 +255,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 43 可用 · 🔴 18 失效 · 429 ms](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json)
+- **线路 1** · [🟢 43 可用 · 🔴 18 失效 · 420 ms](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json)
 
 </details>
 
@@ -269,7 +269,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 20 可用 · 🔴 9 失效 · 625 ms](https://盒子迷.top/禁止贩卖)
+- **线路 1** · [🟢 20 可用 · 🔴 9 失效 · 705 ms](https://盒子迷.top/禁止贩卖)
 
 </details>
 
@@ -283,7 +283,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 18 可用 · 🔴 3 失效 · 388 ms](http://47.96.82.41:5188)
+- **线路 1** · [🟢 18 可用 · 🔴 3 失效 · 363 ms](http://47.96.82.41:5188)
 
 </details>
 
@@ -297,7 +297,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 30 可用 · 🔴 3 失效 · 2391 ms](https://700sjro44343.vicp.fun/eggp/qzku/tv.json)
+- **线路 1** · [🟢 30 可用 · 🔴 3 失效 · 1814 ms](https://700sjro44343.vicp.fun/eggp/qzku/tv.json)
 
 </details>
 
@@ -311,7 +311,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 6 可用 · 🔴 119 失效 · 78 ms](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json)
+- **线路 1** · [🟢 6 可用 · 🔴 119 失效 · 6 ms](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json)
 
 </details>
 
@@ -325,7 +325,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 6 可用 · 🔴 150 失效 · 422 ms](http://woniu.ccccocccc.cc/nbt.txt)
+- **线路 1** · [🟢 6 可用 · 🔴 150 失效 · 450 ms](http://woniu.ccccocccc.cc/nbt.txt)
 
 </details>
 
@@ -339,7 +339,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 89 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
+- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 7 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
 
 </details>
 
@@ -353,7 +353,7 @@
 
 <details><summary>线路明细 · 1 条</summary>
 
-- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 32 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
+- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 6 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
 
 </details>
 
