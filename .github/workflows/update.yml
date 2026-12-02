@@ -6,7 +6,7 @@ name: 影视仓配置自动更新
   workflow_dispatch:
     inputs:
       source_action:
-        description: "站源操作（先看下方序号列表）"
+        description: "站源操作（序号以 config/sources.json 当前顺序为准）"
         required: true
         type: choice
         options:
