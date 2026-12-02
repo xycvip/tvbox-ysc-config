@@ -52,6 +52,26 @@ def load_disabled_ids():
     ids = data.get("disabled_ids", []) if isinstance(data, dict) else []
     return {str(item) for item in ids}
 
+def load_previous_jar_base_urls():
+    """读取上一次成功抓取时实际使用的配置地址，供缓存和 JAR 相对路径续用。"""
+    status_path = os.path.join(OUTPUT_DIR, "status.json")
+    if not os.path.isfile(status_path):
+        return {}
+    try:
+        with open(status_path, "r", encoding="utf-8") as file:
+            previous = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    result = {}
+    for source in previous.get("sources", []):
+        if not isinstance(source, dict):
+            continue
+        sid = str(source.get("id", ""))
+        base_url = source.get("jar_base_url")
+        if isinstance(base_url, str) and urllib.parse.urlsplit(base_url).scheme:
+            result[sid] = base_url
+    return result
+
 
 def _strip_js_comments(text):
     """删除整行 // 注释；避免破坏 URL 中的 //。"""
@@ -422,7 +442,7 @@ def merge_configs(fetched):
             if isinstance(current_name, str) and current_name.strip():
                 # 去除已有的线路前缀，避免重复添加
                 display_name = re.sub(
-                    r"^[^|]+\\|",
+                    r"^[^|]+\|",
                     "",
                     current_name
                 )
@@ -676,6 +696,7 @@ def main():
             or os.environ.get("REPO") or DEFAULT_REPO)
 
     disabled_ids = load_disabled_ids()
+    previous_jar_base_urls = load_previous_jar_base_urls()
     status = {"updated_at": now_str, "repo": repo, "sources": [], "disabled_ids": sorted(disabled_ids)}
     subscriptions, fetched = [], []
     ok_count = 0
@@ -733,6 +754,7 @@ def main():
                 json.dump(first_data, file, ensure_ascii=False, indent=2)
             entry.update({
                 "ok": True, "used_url": first_url,
+                "jar_base_url": first_url,
                 "output_url": first_url, "error": None,
             })
             fetched.append((sid, name, first_data))
@@ -766,6 +788,7 @@ def main():
                         entry.update({
                             "ok": True, "cached": True,
                             "used_url": "(缓存)",
+                            "jar_base_url": previous_jar_base_urls.get(str(sid)),
                         })
                         ok_count += 1
                         saved = True
@@ -830,6 +853,7 @@ def rebuild_from_cache():
         cfg = json.load(file)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     disabled_ids = load_disabled_ids()
+    previous_jar_base_urls = load_previous_jar_base_urls()
     repo = (os.environ.get("GITHUB_REPOSITORY")
             or os.environ.get("REPO") or DEFAULT_REPO)
     tz = datetime.timezone(datetime.timedelta(hours=8))
@@ -859,7 +883,10 @@ def rebuild_from_cache():
                 raise ValueError("文件不是有效的 TVBox 配置")
             fetched.append((sid, name, data))
             subscriptions.extend(build_subscription_entries(name, sid, repo))
-            entry.update({"ok": True, "cached": True})
+            entry.update({
+                "ok": True, "cached": True,
+                "jar_base_url": previous_jar_base_urls.get(sid),
+            })
             print(f"[保留] {name}：使用现有 output/{sid}.json")
         except Exception as exc:
             entry["error"] = f"没有可用的现有输出文件：{exc}"
