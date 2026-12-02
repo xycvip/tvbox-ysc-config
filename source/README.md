@@ -1,62 +1,372 @@
-# ✨ 江江 · 影视站源检测看板
+# 江江 · 影视站源
 
-<div align="center">
+> **线路状态一目了然，站点情况真实检测。**
 
-**看线路，更看线路里的每一个站点。**
+🕒 更新于 **2026-12-02 15:26:35**（北京时间）
 
-OkHttp 实测 · 站点状态 · 失效线路自动淘汰
+## 总览
 
-</div>
+**24** 个站源　·　**29** 条有效线路
 
-> 🕒 **最近更新：** 2026-12-02 15:26:35（北京时间）
+🟢 **486** 可用　·　🔴 **3050** 失效
 
-## 📊 检测概况
-
-<table width="100%" border="0" cellpadding="5" cellspacing="4"><tr><td width="50%" bgcolor="#f6f8fa" align="center"><strong>有效站源</strong><br><strong>24</strong> 个</td><td width="50%" bgcolor="#f6f8fa" align="center"><strong>保留线路</strong><br><strong>29</strong> 条</td></tr><tr><td width="50%" bgcolor="#f6f8fa" align="center"><strong>可用站点</strong><br><strong>486</strong> 个</td><td width="50%" bgcolor="#f6f8fa" align="center"><strong>失效站点</strong><br><strong>3050</strong> 个</td></tr></table>
-
-> 📈 **站点可用率：** 14%　·　统计范围为保留下来的有效线路
-
-## 📡 各站源详情
-
-每个站源只抽取一条代表线路检测内部站点，避免镜像线路重复计数；其余线路只检测配置地址是否可访问。失效站点只标记、不删除。
-
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>动漫城</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>26</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>1</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://www.yingm.cc/dm/dm.json">打开线路 ↗</a><br>🟢 26 可用<br>🔴 1 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>宝盒</strong><br><br>线路：2 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>59</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>18</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（2 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://宝盒接口.top">打开线路 ↗</a><br>🟢 59 可用<br>🔴 18 失效</td></tr><tr><td><strong>线路 2</strong><br><a href="https://raw.githubusercontent.com/guot55/yg/main/box原.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>王二小</strong><br><br>线路：4 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>53</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>42</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（4 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://9280.kstore.space/newwex.json">打开线路 ↗</a><br>🟢 53 可用<br>🔴 42 失效</td></tr><tr><td><strong>线路 2</strong><br><a href="https://9280.kstore.vip/newwex.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr><tr><td><strong>线路 3</strong><br><a href="https://9280.kstore.space/wex.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr><tr><td><strong>线路 4</strong><br><a href="https://9280.kstore.vip/wex.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>小盒子</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>8</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>45</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://xhztv.top/4k.json">打开线路 ↗</a><br>🟢 8 可用<br>🔴 45 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>香雅情</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>1</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>47</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json">打开线路 ↗</a><br>🟢 1 可用<br>🔴 47 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>真心</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>3</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>40</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://www.252035.xyz/z/FongMi.json">打开线路 ↗</a><br>🟢 3 可用<br>🔴 40 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>分享</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>69</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>95</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/maoystv/6/main/000.json">打开线路 ↗</a><br>🟢 69 可用<br>🔴 95 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>挺好</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>0</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>0</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://ztha.top/TVBox/GYCK.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>环宇轩</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>8</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>43</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://cnmb.cc.cd/jk/xnf.json">打开线路 ↗</a><br>🟢 8 可用<br>🔴 43 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>夏夏</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>19</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>24</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://11405.kstore.space/xiaye/qk4k.json">打开线路 ↗</a><br>🟢 19 可用<br>🔴 24 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>花花</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>73</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>48</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://d.kstore.dev/download/12020/t4.json">打开线路 ↗</a><br>🟢 73 可用<br>🔴 48 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>高天</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>5</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>119</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json">打开线路 ↗</a><br>🟢 5 可用<br>🔴 119 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>音乐</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>8</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>8</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://mzrjk.top/听歌">打开线路 ↗</a><br>🟢 8 可用<br>🔴 8 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>教育</strong><br><br>线路：2 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>5</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>0</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（2 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://box.nihaohezi.com/app/hzjy.json">打开线路 ↗</a><br>🟢 5 可用<br>🔴 0 失效</td></tr><tr><td><strong>线路 2</strong><br><a href="https://jihulab.com/bhjk1/vip/-/raw/main/vip.json">打开线路 ↗</a><br>仅检测线路配置可访问性</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>多咪</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>19</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>65</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://d.kstore.dev/download/4071/api/api.json">打开线路 ↗</a><br>🟢 19 可用<br>🔴 65 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>鸟叔</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>3</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>31</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json">打开线路 ↗</a><br>🟢 3 可用<br>🔴 31 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>优质</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>43</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>18</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json">打开线路 ↗</a><br>🟢 43 可用<br>🔴 18 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>盒子迷</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>20</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>9</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://盒子迷.top/禁止贩卖">打开线路 ↗</a><br>🟢 20 可用<br>🔴 9 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>小哥哥</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>18</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>3</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://47.96.82.41:5188">打开线路 ↗</a><br>🟢 18 可用<br>🔴 3 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>茄子库</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>30</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>3</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://700sjro44343.vicp.fun/eggp/qzku/tv.json">打开线路 ↗</a><br>🟢 30 可用<br>🔴 3 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>七夏</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>6</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>119</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json">打开线路 ↗</a><br>🟢 6 可用<br>🔴 119 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>南博兔</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>6</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>150</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="http://woniu.ccccocccc.cc/nbt.txt">打开线路 ↗</a><br>🟢 6 可用<br>🔴 150 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>雷霆</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>2</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>1061</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json">打开线路 ↗</a><br>🟢 2 可用<br>🔴 1061 失效</td></tr></table></details></td></tr></table>
-<table width="100%" border="1" bordercolor="#d0d7de" cellpadding="10" cellspacing="0"><tr><td><strong>雷蒙</strong><br><br>线路：1 条<br><br><table width="100%" border="0" cellpadding="5" cellspacing="3"><tr><td width="50%" align="center" bgcolor="#eaf7ee">🟢 <strong>2</strong> 可用</td><td width="50%" align="center" bgcolor="#fff0f0">🔴 <strong>1061</strong> 失效</td></tr></table><br><details><summary><strong>查看线路检测明细（1 条有效线路）</strong></summary><br><table width="100%" border="1" bordercolor="#d0d7de" cellpadding="7" cellspacing="0"><tr><td><strong>线路 1</strong><br><a href="https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json">打开线路 ↗</a><br>🟢 2 可用<br>🔴 1061 失效</td></tr></table></details></td></tr></table>
-
-## 🧭 检测说明
-
-- 使用 OkHttp 请求线路配置，并并发检测代表线路中的站点接口；不是只看线路 JSON 地址能否返回 HTTP 200。
-- 站点保留原样，只记录可用/失效状态；单条线路至少有一个可用站点才会保留。
-- 完全失效的线路不会写入最终站源列表；没有任何有效线路的站源也不会显示。
-- 牛二与王二小合并，统一显示为「王二小」。
-- 检测结果来自 GitHub Actions 运行环境，地区网络差异可能导致实际结果不同。
+站点可用率 **14%**　▰▱▱▱▱▱▱▱▱▱
 
 ---
 
-<div align="center">
+## 站源列表
 
-**持续更新 · 真实检测 · 只留有效线路**
+每个站源只检测一条代表线路的站点；同源镜像线路不重复统计。失效站点保留记录，整条失效线路不列入有效线路。
 
-</div>
+### 动漫城
+
+🟢 **26** 可用　·　🔴 **1** 失效
+
+**1** 条线路　·　站点可用率 **96%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 26 可用 · 🔴 1 失效 · 1016 ms](https://www.yingm.cc/dm/dm.json)
+
+</details>
+
+---
+
+### 宝盒
+
+🟢 **59** 可用　·　🔴 **18** 失效
+
+**2** 条线路　·　站点可用率 **77%**
+
+<details><summary>线路明细 · 2 条</summary>
+
+- **线路 1** · [🟢 59 可用 · 🔴 18 失效 · 1048 ms](http://宝盒接口.top)
+- **线路 2** · [仅检测线路配置可访问性 · 346 ms](https://raw.githubusercontent.com/guot55/yg/main/box原.json)
+
+</details>
+
+---
+
+### 王二小
+
+🟢 **53** 可用　·　🔴 **42** 失效
+
+**4** 条线路　·　站点可用率 **56%**
+
+<details><summary>线路明细 · 4 条</summary>
+
+- **线路 1** · [🟢 53 可用 · 🔴 42 失效 · 473 ms](https://9280.kstore.space/newwex.json)
+- **线路 2** · [仅检测线路配置可访问性 · 415 ms](https://9280.kstore.vip/newwex.json)
+- **线路 3** · [仅检测线路配置可访问性 · 474 ms](https://9280.kstore.space/wex.json)
+- **线路 4** · [仅检测线路配置可访问性 · 475 ms](https://9280.kstore.vip/wex.json)
+
+</details>
+
+---
+
+### 小盒子
+
+🟢 **8** 可用　·　🔴 **45** 失效
+
+**1** 条线路　·　站点可用率 **15%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 8 可用 · 🔴 45 失效 · 87 ms](http://xhztv.top/4k.json)
+
+</details>
+
+---
+
+### 香雅情
+
+🟢 **1** 可用　·　🔴 **47** 失效
+
+**1** 条线路　·　站点可用率 **2%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 1 可用 · 🔴 47 失效 · 84 ms](https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json)
+
+</details>
+
+---
+
+### 真心
+
+🟢 **3** 可用　·　🔴 **40** 失效
+
+**1** 条线路　·　站点可用率 **7%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 3 可用 · 🔴 40 失效 · 626 ms](https://www.252035.xyz/z/FongMi.json)
+
+</details>
+
+---
+
+### 分享
+
+🟢 **69** 可用　·　🔴 **95** 失效
+
+**1** 条线路　·　站点可用率 **42%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 69 可用 · 🔴 95 失效 · 100 ms](https://raw.githubusercontent.com/maoystv/6/main/000.json)
+
+</details>
+
+---
+
+### 挺好
+
+🟢 **0** 可用　·　🔴 **0** 失效
+
+**1** 条线路　·　站点可用率 **0%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [仅检测线路配置可访问性 · 1463 ms](http://ztha.top/TVBox/GYCK.json)
+
+</details>
+
+---
+
+### 环宇轩
+
+🟢 **8** 可用　·　🔴 **43** 失效
+
+**1** 条线路　·　站点可用率 **16%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 8 可用 · 🔴 43 失效 · 1115 ms](http://cnmb.cc.cd/jk/xnf.json)
+
+</details>
+
+---
+
+### 夏夏
+
+🟢 **19** 可用　·　🔴 **24** 失效
+
+**1** 条线路　·　站点可用率 **44%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 19 可用 · 🔴 24 失效 · 372 ms](https://11405.kstore.space/xiaye/qk4k.json)
+
+</details>
+
+---
+
+### 花花
+
+🟢 **73** 可用　·　🔴 **48** 失效
+
+**1** 条线路　·　站点可用率 **60%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 73 可用 · 🔴 48 失效 · 69 ms](https://d.kstore.dev/download/12020/t4.json)
+
+</details>
+
+---
+
+### 高天
+
+🟢 **5** 可用　·　🔴 **119** 失效
+
+**1** 条线路　·　站点可用率 **4%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 5 可用 · 🔴 119 失效 · 126 ms](https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json)
+
+</details>
+
+---
+
+### 音乐
+
+🟢 **8** 可用　·　🔴 **8** 失效
+
+**1** 条线路　·　站点可用率 **50%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 8 可用 · 🔴 8 失效 · 1697 ms](http://mzrjk.top/听歌)
+
+</details>
+
+---
+
+### 教育
+
+🟢 **5** 可用　·　🔴 **0** 失效
+
+**2** 条线路　·　站点可用率 **100%**
+
+<details><summary>线路明细 · 2 条</summary>
+
+- **线路 1** · [🟢 5 可用 · 🔴 0 失效 · 611 ms](http://box.nihaohezi.com/app/hzjy.json)
+- **线路 2** · [仅检测线路配置可访问性 · 420 ms](https://jihulab.com/bhjk1/vip/-/raw/main/vip.json)
+
+</details>
+
+---
+
+### 多咪
+
+🟢 **19** 可用　·　🔴 **65** 失效
+
+**1** 条线路　·　站点可用率 **23%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 19 可用 · 🔴 65 失效 · 140 ms](https://d.kstore.dev/download/4071/api/api.json)
+
+</details>
+
+---
+
+### 鸟叔
+
+🟢 **3** 可用　·　🔴 **31** 失效
+
+**1** 条线路　·　站点可用率 **9%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 3 可用 · 🔴 31 失效 · 78 ms](https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json)
+
+</details>
+
+---
+
+### 优质
+
+🟢 **43** 可用　·　🔴 **18** 失效
+
+**1** 条线路　·　站点可用率 **70%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 43 可用 · 🔴 18 失效 · 557 ms](https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json)
+
+</details>
+
+---
+
+### 盒子迷
+
+🟢 **20** 可用　·　🔴 **9** 失效
+
+**1** 条线路　·　站点可用率 **69%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 20 可用 · 🔴 9 失效 · 369 ms](https://盒子迷.top/禁止贩卖)
+
+</details>
+
+---
+
+### 小哥哥
+
+🟢 **18** 可用　·　🔴 **3** 失效
+
+**1** 条线路　·　站点可用率 **86%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 18 可用 · 🔴 3 失效 · 393 ms](http://47.96.82.41:5188)
+
+</details>
+
+---
+
+### 茄子库
+
+🟢 **30** 可用　·　🔴 **3** 失效
+
+**1** 条线路　·　站点可用率 **91%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 30 可用 · 🔴 3 失效 · 1691 ms](https://700sjro44343.vicp.fun/eggp/qzku/tv.json)
+
+</details>
+
+---
+
+### 七夏
+
+🟢 **6** 可用　·　🔴 **119** 失效
+
+**1** 条线路　·　站点可用率 **5%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 6 可用 · 🔴 119 失效 · 291 ms](https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json)
+
+</details>
+
+---
+
+### 南博兔
+
+🟢 **6** 可用　·　🔴 **150** 失效
+
+**1** 条线路　·　站点可用率 **4%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 6 可用 · 🔴 150 失效 · 308 ms](http://woniu.ccccocccc.cc/nbt.txt)
+
+</details>
+
+---
+
+### 雷霆
+
+🟢 **2** 可用　·　🔴 **1061** 失效
+
+**1** 条线路　·　站点可用率 **0%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 197 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
+
+</details>
+
+---
+
+### 雷蒙
+
+🟢 **2** 可用　·　🔴 **1061** 失效
+
+**1** 条线路　·　站点可用率 **0%**
+
+<details><summary>线路明细 · 1 条</summary>
+
+- **线路 1** · [🟢 2 可用 · 🔴 1061 失效 · 2 ms](https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json)
+
+</details>
+
+---
+
+## 检测说明
+
+- 使用 OkHttp 检测线路配置及代表线路中的站点接口。
+- 同一站源仅统计一条代表线路的站点，避免镜像重复计数。
+- 站点只标记状态，不删除；完全失效的线路会从有效线路中剔除。
+- 牛二与王二小合并，统一显示为「王二小」。
+- 检测结果来自 GitHub Actions 运行环境，不同地区的访问结果可能不同。
+
+---
+
+<div align="center">持续更新 · 真实检测 · 只保留有效线路</div>
