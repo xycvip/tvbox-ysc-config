@@ -1,5 +1,5 @@
 {
-  "updated_at_beijing": "2026-12-02 13:20:45",
+  "updated_at_beijing": "2026-12-02 13:24:35",
   "source_count": 49,
   "line_count": 67,
   "available_count": 64,
@@ -17,9 +17,9 @@
       ],
       "line_count": 5,
       "available_count": 5,
-      "best_latency_ms": 475,
-      "avg_latency_ms": 623,
-      "best_url": "http://www.饭太硬.art/tv"
+      "best_latency_ms": 373,
+      "avg_latency_ms": 500,
+      "best_url": "http://www.饭太硬.cc/tv"
     },
     {
       "id": "dongmancheng",
@@ -29,8 +29,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 2495,
-      "avg_latency_ms": 2495,
+      "best_latency_ms": 814,
+      "avg_latency_ms": 814,
       "best_url": "https://www.yingm.cc/dm/dm.json"
     },
     {
@@ -41,8 +41,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 168,
-      "avg_latency_ms": 168,
+      "best_latency_ms": 67,
+      "avg_latency_ms": 67,
       "best_url": "https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json"
     },
     {
@@ -55,8 +55,8 @@
       ],
       "line_count": 3,
       "available_count": 3,
-      "best_latency_ms": 142,
-      "avg_latency_ms": 471,
+      "best_latency_ms": 85,
+      "avg_latency_ms": 668,
       "best_url": "https://raw.githubusercontent.com/guot55/yg/main/box原.json"
     },
     {
@@ -69,8 +69,8 @@
       ],
       "line_count": 3,
       "available_count": 3,
-      "best_latency_ms": 254,
-      "avg_latency_ms": 345,
+      "best_latency_ms": 746,
+      "avg_latency_ms": 748,
       "best_url": "https://9280.kstore.vip/newwex.json"
     },
     {
@@ -81,8 +81,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 118,
-      "avg_latency_ms": 118,
+      "best_latency_ms": 65,
+      "avg_latency_ms": 65,
       "best_url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
     },
     {
@@ -93,8 +93,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 375,
-      "avg_latency_ms": 375,
+      "best_latency_ms": 326,
+      "avg_latency_ms": 326,
       "best_url": "https://tv.菜妮丝.top"
     },
     {
@@ -105,8 +105,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 270,
-      "avg_latency_ms": 270,
+      "best_latency_ms": 303,
+      "avg_latency_ms": 303,
       "best_url": "http://xhztv.top/xhz"
     },
     {
@@ -117,8 +117,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 158,
-      "avg_latency_ms": 158,
+      "best_latency_ms": 136,
+      "avg_latency_ms": 136,
       "best_url": "http://xhztv.top/4k.json"
     },
     {
@@ -129,8 +129,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 155,
-      "avg_latency_ms": 155,
+      "best_latency_ms": 46,
+      "avg_latency_ms": 46,
       "best_url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
     },
     {
@@ -141,8 +141,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 422,
-      "avg_latency_ms": 422,
+      "best_latency_ms": 580,
+      "avg_latency_ms": 580,
       "best_url": "https://www.252035.xyz/z/FongMi.json"
     },
     {
@@ -153,8 +153,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 90,
-      "avg_latency_ms": 90,
+      "best_latency_ms": 42,
+      "avg_latency_ms": 42,
       "best_url": "https://raw.githubusercontent.com/maoystv/6/main/000.json"
     },
     {
@@ -165,8 +165,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 1408,
-      "avg_latency_ms": 1408,
+      "best_latency_ms": 2731,
+      "avg_latency_ms": 2731,
       "best_url": "http://hb.小虎斑.site:25252/仅供测试"
     },
     {
@@ -178,8 +178,8 @@
       ],
       "line_count": 2,
       "available_count": 2,
-      "best_latency_ms": 1203,
-      "avg_latency_ms": 1734,
+      "best_latency_ms": 1191,
+      "avg_latency_ms": 1275,
       "best_url": "https://ztha.top/TVBox/thdjk.json"
     },
     {
@@ -202,8 +202,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 1250,
-      "avg_latency_ms": 1250,
+      "best_latency_ms": 972,
+      "avg_latency_ms": 972,
       "best_url": "http://550.3vcn.work/wdjyys.json"
     },
     {
@@ -214,8 +214,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 909,
-      "avg_latency_ms": 909,
+      "best_latency_ms": 505,
+      "avg_latency_ms": 505,
       "best_url": "http://cnmb.cc.cd/jk/xnf.json"
     },
     {
@@ -226,8 +226,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 1238,
-      "avg_latency_ms": 1238,
+      "best_latency_ms": 912,
+      "avg_latency_ms": 912,
       "best_url": "http://550.3vcn.work/cbh.json"
     },
     {
@@ -238,8 +238,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 454,
-      "avg_latency_ms": 454,
+      "best_latency_ms": 524,
+      "avg_latency_ms": 524,
       "best_url": "https://11405.kstore.space/xiaye/qk4k.json"
     },
     {
@@ -250,8 +250,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 142,
-      "avg_latency_ms": 142,
+      "best_latency_ms": 290,
+      "avg_latency_ms": 290,
       "best_url": "https://d.kstore.dev/download/12020/t4.json"
     },
     {
@@ -262,8 +262,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 111,
-      "avg_latency_ms": 111,
+      "best_latency_ms": 72,
+      "avg_latency_ms": 72,
       "best_url": "https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json"
     },
     {
@@ -274,8 +274,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 152,
-      "avg_latency_ms": 152,
+      "best_latency_ms": 60,
+      "avg_latency_ms": 60,
       "best_url": "https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json"
     },
     {
@@ -286,8 +286,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 3282,
-      "avg_latency_ms": 3282,
+      "best_latency_ms": 3233,
+      "avg_latency_ms": 3233,
       "best_url": "http://mzrjk.top/听歌"
     },
     {
@@ -299,9 +299,9 @@
       ],
       "line_count": 2,
       "available_count": 2,
-      "best_latency_ms": 609,
-      "avg_latency_ms": 814,
-      "best_url": "http://box.nihaohezi.com/app/hzjy.json"
+      "best_latency_ms": 498,
+      "avg_latency_ms": 588,
+      "best_url": "https://jihulab.com/bhjk1/vip/-/raw/main/vip.json"
     },
     {
       "id": "shaoer",
@@ -311,8 +311,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 922,
-      "avg_latency_ms": 922,
+      "best_latency_ms": 505,
+      "avg_latency_ms": 505,
       "best_url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
     },
     {
@@ -323,8 +323,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 88,
-      "avg_latency_ms": 88,
+      "best_latency_ms": 238,
+      "avg_latency_ms": 238,
       "best_url": "https://d.kstore.dev/download/4071/api/api.json"
     },
     {
@@ -335,8 +335,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 541,
-      "avg_latency_ms": 541,
+      "best_latency_ms": 434,
+      "avg_latency_ms": 434,
       "best_url": "https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json"
     },
     {
@@ -359,8 +359,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 140,
-      "avg_latency_ms": 140,
+      "best_latency_ms": 84,
+      "avg_latency_ms": 84,
       "best_url": "https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json"
     },
     {
@@ -371,8 +371,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 735,
-      "avg_latency_ms": 735,
+      "best_latency_ms": 515,
+      "avg_latency_ms": 515,
       "best_url": "https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json"
     },
     {
@@ -383,8 +383,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 337,
-      "avg_latency_ms": 337,
+      "best_latency_ms": 230,
+      "avg_latency_ms": 230,
       "best_url": "https://3043.kstore.space/bhvip/bh/bh.json"
     },
     {
@@ -407,8 +407,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 392,
-      "avg_latency_ms": 392,
+      "best_latency_ms": 121,
+      "avg_latency_ms": 121,
       "best_url": "https://raw.liucn.cc/box/m.json"
     },
     {
@@ -419,8 +419,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 536,
-      "avg_latency_ms": 536,
+      "best_latency_ms": 550,
+      "avg_latency_ms": 550,
       "best_url": "https://盒子迷.top/禁止贩卖"
     },
     {
@@ -431,8 +431,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 375,
-      "avg_latency_ms": 375,
+      "best_latency_ms": 467,
+      "avg_latency_ms": 467,
       "best_url": "http://47.96.82.41:5188"
     },
     {
@@ -443,8 +443,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 441,
-      "avg_latency_ms": 441,
+      "best_latency_ms": 450,
+      "avg_latency_ms": 450,
       "best_url": "https://jihulab.com/kgsp/tv/raw/box/666.json"
     },
     {
@@ -455,8 +455,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 273,
-      "avg_latency_ms": 273,
+      "best_latency_ms": 80,
+      "avg_latency_ms": 80,
       "best_url": "https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json"
     },
     {
@@ -467,8 +467,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 4649,
-      "avg_latency_ms": 4649,
+      "best_latency_ms": 2297,
+      "avg_latency_ms": 2297,
       "best_url": "https://700sjro44343.vicp.fun/eggp/qzku/tv.json"
     },
     {
@@ -479,8 +479,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 128,
-      "avg_latency_ms": 128,
+      "best_latency_ms": 68,
+      "avg_latency_ms": 68,
       "best_url": "https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json"
     },
     {
@@ -491,8 +491,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 119,
-      "avg_latency_ms": 119,
+      "best_latency_ms": 54,
+      "avg_latency_ms": 54,
       "best_url": "https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json"
     },
     {
@@ -503,8 +503,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 280,
-      "avg_latency_ms": 280,
+      "best_latency_ms": 105,
+      "avg_latency_ms": 105,
       "best_url": "https://tv.蜗牛.top/svip"
     },
     {
@@ -515,8 +515,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 143,
-      "avg_latency_ms": 143,
+      "best_latency_ms": 73,
+      "avg_latency_ms": 73,
       "best_url": "https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json"
     },
     {
@@ -527,8 +527,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 486,
-      "avg_latency_ms": 486,
+      "best_latency_ms": 268,
+      "avg_latency_ms": 268,
       "best_url": "http://woniu.ccccocccc.cc/nbt.txt"
     },
     {
@@ -539,8 +539,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 108,
-      "avg_latency_ms": 108,
+      "best_latency_ms": 77,
+      "avg_latency_ms": 77,
       "best_url": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json"
     },
     {
@@ -551,8 +551,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 200,
-      "avg_latency_ms": 200,
+      "best_latency_ms": 45,
+      "avg_latency_ms": 45,
       "best_url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json"
     },
     {
@@ -563,8 +563,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 21,
-      "avg_latency_ms": 21,
+      "best_latency_ms": 38,
+      "avg_latency_ms": 38,
       "best_url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json"
     },
     {
@@ -575,8 +575,8 @@
       ],
       "line_count": 1,
       "available_count": 1,
-      "best_latency_ms": 118,
-      "avg_latency_ms": 118,
+      "best_latency_ms": 72,
+      "avg_latency_ms": 72,
       "best_url": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json"
     },
     {
@@ -593,9 +593,9 @@
       ],
       "line_count": 7,
       "available_count": 7,
-      "best_latency_ms": 228,
-      "avg_latency_ms": 450,
-      "best_url": "https://9280.kstore.vip/wex.json"
+      "best_latency_ms": 217,
+      "avg_latency_ms": 396,
+      "best_url": "https://9280.kstore.vip/newwex.json"
     },
     {
       "id": "feimao",
@@ -607,79 +607,79 @@
       ],
       "line_count": 3,
       "available_count": 3,
-      "best_latency_ms": 1264,
-      "avg_latency_ms": 1695,
-      "best_url": "http://肥猫.net/tv"
+      "best_latency_ms": 345,
+      "avg_latency_ms": 607,
+      "best_url": "http://肥猫.net"
     }
   ],
   "lines": [
     {
       "name": "雷蒙",
       "url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json",
-      "latency_ms": 21,
+      "latency_ms": 38,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 1
     },
     {
-      "name": "多咪",
-      "url": "https://d.kstore.dev/download/4071/api/api.json",
-      "latency_ms": 88,
+      "name": "分享",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json",
+      "latency_ms": 42,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 2
     },
     {
-      "name": "分享",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json",
-      "latency_ms": 90,
+      "name": "雷霆",
+      "url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json",
+      "latency_ms": 45,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 3
     },
     {
-      "name": "黄金",
-      "url": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json",
-      "latency_ms": 108,
+      "name": "香雅情",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+      "latency_ms": 46,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 4
     },
     {
-      "name": "高天",
-      "url": "https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json",
-      "latency_ms": 111,
+      "name": "七夏",
+      "url": "https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json",
+      "latency_ms": 54,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 5
     },
     {
-      "name": "南风",
-      "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
-      "latency_ms": 118,
+      "name": "胜寒",
+      "url": "https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json",
+      "latency_ms": 60,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 6
     },
     {
-      "name": "爱在",
-      "url": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json",
-      "latency_ms": 118,
+      "name": "南风",
+      "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+      "latency_ms": 65,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 7
     },
     {
-      "name": "七夏",
-      "url": "https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json",
-      "latency_ms": 119,
+      "name": "道长",
+      "url": "https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json",
+      "latency_ms": 67,
       "status_code": 200,
       "available": true,
       "line_no": 1,
@@ -688,439 +688,439 @@
     {
       "name": "荷城",
       "url": "https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json",
-      "latency_ms": 128,
+      "latency_ms": 68,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 9
     },
     {
-      "name": "鸟叔",
-      "url": "https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json",
-      "latency_ms": 140,
+      "name": "高天",
+      "url": "https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json",
+      "latency_ms": 72,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 10
     },
     {
-      "name": "宝盒",
-      "url": "https://raw.githubusercontent.com/guot55/yg/main/box原.json",
-      "latency_ms": 142,
+      "name": "爱在",
+      "url": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/dj.json",
+      "latency_ms": 72,
       "status_code": 200,
       "available": true,
-      "line_no": 3,
+      "line_no": 1,
       "rank": 11
     },
     {
-      "name": "花花",
-      "url": "https://d.kstore.dev/download/12020/t4.json",
-      "latency_ms": 142,
+      "name": "龙门",
+      "url": "https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json",
+      "latency_ms": 73,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 12
     },
     {
-      "name": "龙门",
-      "url": "https://raw.githubusercontent.com/lmclub/box/main/app/conf/tv.json",
-      "latency_ms": 143,
+      "name": "黄金",
+      "url": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json",
+      "latency_ms": 77,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 13
     },
     {
-      "name": "胜寒",
-      "url": "https://raw.githubusercontent.com/hanhan8127/TVBox/main/hanXC.json",
-      "latency_ms": 152,
+      "name": "多多",
+      "url": "https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json",
+      "latency_ms": 80,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 14
     },
     {
-      "name": "香雅情",
-      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
-      "latency_ms": 155,
+      "name": "鸟叔",
+      "url": "https://raw.githubusercontent.com/laozi4vip/JellyZYC/main/niaoshu/tongyong.json",
+      "latency_ms": 84,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 15
     },
     {
-      "name": "小盒子",
-      "url": "http://xhztv.top/4k.json",
-      "latency_ms": 158,
+      "name": "宝盒",
+      "url": "https://raw.githubusercontent.com/guot55/yg/main/box原.json",
+      "latency_ms": 85,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 3,
       "rank": 16
     },
     {
-      "name": "道长",
-      "url": "https://raw.githubusercontent.com/leiyou-li/dzhipy/main/index.json",
-      "latency_ms": 168,
+      "name": "蜗牛",
+      "url": "https://tv.蜗牛.top/svip",
+      "latency_ms": 105,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 17
     },
     {
-      "name": "雷霆",
-      "url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json",
-      "latency_ms": 200,
+      "name": "老刘",
+      "url": "https://raw.liucn.cc/box/m.json",
+      "latency_ms": 121,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 18
     },
     {
-      "name": "牛二",
-      "url": "https://9280.kstore.vip/wex.json",
-      "latency_ms": 228,
-      "status_code": 200,
-      "available": true,
-      "line_no": 7,
-      "rank": 19
-    },
-    {
-      "name": "王二小",
-      "url": "https://9280.kstore.vip/newwex.json",
-      "latency_ms": 254,
-      "status_code": 200,
-      "available": true,
-      "line_no": 2,
-      "rank": 20
-    },
-    {
-      "name": "小盒",
-      "url": "http://xhztv.top/xhz",
-      "latency_ms": 270,
+      "name": "小盒子",
+      "url": "http://xhztv.top/4k.json",
+      "latency_ms": 136,
       "status_code": 200,
       "available": true,
       "line_no": 1,
+      "rank": 19
+    },
+    {
+      "name": "牛二",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "latency_ms": 217,
+      "status_code": 200,
+      "available": true,
+      "line_no": 4,
+      "rank": 20
+    },
+    {
+      "name": "牛二",
+      "url": "https://9280.kstore.vip/wex.json",
+      "latency_ms": 224,
+      "status_code": 200,
+      "available": true,
+      "line_no": 7,
       "rank": 21
     },
     {
-      "name": "多多",
-      "url": "https://gitlab.com/dokiss/tvbox/-/raw/main/圥忈.json",
-      "latency_ms": 273,
+      "name": "月光",
+      "url": "https://3043.kstore.space/bhvip/bh/bh.json",
+      "latency_ms": 230,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 22
     },
     {
-      "name": "蜗牛",
-      "url": "https://tv.蜗牛.top/svip",
-      "latency_ms": 280,
+      "name": "多咪",
+      "url": "https://d.kstore.dev/download/4071/api/api.json",
+      "latency_ms": 238,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 23
     },
     {
-      "name": "牛二",
-      "url": "https://9280.kstore.vip/newwex.json",
-      "latency_ms": 327,
+      "name": "南博兔",
+      "url": "http://woniu.ccccocccc.cc/nbt.txt",
+      "latency_ms": 268,
       "status_code": 200,
       "available": true,
-      "line_no": 4,
+      "line_no": 1,
       "rank": 24
     },
     {
-      "name": "月光",
-      "url": "https://3043.kstore.space/bhvip/bh/bh.json",
-      "latency_ms": 337,
+      "name": "花花",
+      "url": "https://d.kstore.dev/download/12020/t4.json",
+      "latency_ms": 290,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 25
     },
     {
-      "name": "牛二",
-      "url": "http://tv.999888123.xyz/",
-      "latency_ms": 342,
+      "name": "小盒",
+      "url": "http://xhztv.top/xhz",
+      "latency_ms": 303,
       "status_code": 200,
       "available": true,
-      "line_no": 6,
+      "line_no": 1,
       "rank": 26
     },
     {
       "name": "菜妮丝",
       "url": "https://tv.菜妮丝.top",
-      "latency_ms": 375,
+      "latency_ms": 326,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 27
     },
     {
-      "name": "小哥哥",
-      "url": "http://47.96.82.41:5188",
-      "latency_ms": 375,
+      "name": "牛二",
+      "url": "http://new.999888987.xyz",
+      "latency_ms": 341,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 3,
       "rank": 28
     },
     {
-      "name": "王二小",
-      "url": "https://9280.kstore.space/wex.json",
-      "latency_ms": 387,
+      "name": "肥猫",
+      "url": "http://肥猫.net",
+      "latency_ms": 345,
       "status_code": 200,
       "available": true,
       "line_no": 3,
       "rank": 29
     },
     {
-      "name": "老刘",
-      "url": "https://raw.liucn.cc/box/m.json",
-      "latency_ms": 392,
+      "name": "牛二",
+      "url": "http://new.王二小放牛娃.top",
+      "latency_ms": 352,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 30
     },
     {
-      "name": "王二小",
-      "url": "https://9280.kstore.space/newwex.json",
-      "latency_ms": 395,
+      "name": "牛二",
+      "url": "http://new.999888123.xyz",
+      "latency_ms": 355,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 2,
       "rank": 31
     },
     {
-      "name": "宝盒",
-      "url": "https://3043.kstore.space/bhvip/bh/bh2.json",
-      "latency_ms": 410,
+      "name": "牛二",
+      "url": "http://tv.999888123.xyz/",
+      "latency_ms": 363,
       "status_code": 200,
       "available": true,
-      "line_no": 2,
+      "line_no": 6,
       "rank": 32
     },
     {
-      "name": "牛二",
-      "url": "http://new.999888987.xyz",
-      "latency_ms": 412,
+      "name": "肥猫",
+      "url": "http://肥猫.net/tv",
+      "latency_ms": 365,
       "status_code": 200,
       "available": true,
-      "line_no": 3,
+      "line_no": 1,
       "rank": 33
     },
     {
-      "name": "牛二",
-      "url": "http://new.999888123.xyz",
-      "latency_ms": 419,
+      "name": "饭太硬",
+      "url": "http://www.饭太硬.cc/tv",
+      "latency_ms": 373,
       "status_code": 200,
       "available": true,
-      "line_no": 2,
+      "line_no": 1,
       "rank": 34
     },
     {
-      "name": "真心",
-      "url": "https://www.252035.xyz/z/FongMi.json",
-      "latency_ms": 422,
+      "name": "饭太硬",
+      "url": "http://fty.888484.xyz/tv",
+      "latency_ms": 379,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 3,
       "rank": 35
     },
     {
-      "name": "牛二",
-      "url": "http://new.王二小放牛娃.top",
-      "latency_ms": 428,
+      "name": "饭太硬",
+      "url": "http://fty.333232.xyz/tv",
+      "latency_ms": 425,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 4,
       "rank": 36
     },
     {
-      "name": "坤哥",
-      "url": "https://jihulab.com/kgsp/tv/raw/box/666.json",
-      "latency_ms": 441,
+      "name": "天神",
+      "url": "https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json",
+      "latency_ms": 434,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 37
     },
     {
-      "name": "夏夏",
-      "url": "https://11405.kstore.space/xiaye/qk4k.json",
-      "latency_ms": 454,
+      "name": "坤哥",
+      "url": "https://jihulab.com/kgsp/tv/raw/box/666.json",
+      "latency_ms": 450,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 38
     },
     {
-      "name": "饭太硬",
-      "url": "http://www.饭太硬.art/tv",
-      "latency_ms": 475,
-      "status_code": 200,
-      "available": true,
-      "line_no": 5,
-      "rank": 39
-    },
-    {
-      "name": "南博兔",
-      "url": "http://woniu.ccccocccc.cc/nbt.txt",
-      "latency_ms": 486,
+      "name": "小哥哥",
+      "url": "http://47.96.82.41:5188",
+      "latency_ms": 467,
       "status_code": 200,
       "available": true,
       "line_no": 1,
-      "rank": 40
+      "rank": 39
     },
     {
       "name": "饭太硬",
-      "url": "http://fty.888484.xyz/tv",
-      "latency_ms": 505,
+      "url": "http://www.饭太硬.net/tv",
+      "latency_ms": 485,
       "status_code": 200,
       "available": true,
-      "line_no": 3,
+      "line_no": 2,
+      "rank": 40
+    },
+    {
+      "name": "教育",
+      "url": "https://jihulab.com/bhjk1/vip/-/raw/main/vip.json",
+      "latency_ms": 498,
+      "status_code": 200,
+      "available": true,
+      "line_no": 2,
       "rank": 41
     },
     {
-      "name": "盒子迷",
-      "url": "https://盒子迷.top/禁止贩卖",
-      "latency_ms": 536,
+      "name": "环宇轩",
+      "url": "http://cnmb.cc.cd/jk/xnf.json",
+      "latency_ms": 505,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 42
     },
     {
-      "name": "天神",
-      "url": "https://codeberg.org/froggy123/yydf2025/raw/branch/main/api.json",
-      "latency_ms": 541,
+      "name": "少儿",
+      "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer",
+      "latency_ms": 505,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 43
     },
     {
-      "name": "饭太硬",
-      "url": "http://fty.333232.xyz/tv",
-      "latency_ms": 602,
+      "name": "优质",
+      "url": "https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json",
+      "latency_ms": 515,
       "status_code": 200,
       "available": true,
-      "line_no": 4,
+      "line_no": 1,
       "rank": 44
     },
     {
-      "name": "教育",
-      "url": "http://box.nihaohezi.com/app/hzjy.json",
-      "latency_ms": 609,
+      "name": "夏夏",
+      "url": "https://11405.kstore.space/xiaye/qk4k.json",
+      "latency_ms": 524,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 45
     },
     {
-      "name": "饭太硬",
-      "url": "http://www.饭太硬.cc/tv",
-      "latency_ms": 669,
+      "name": "盒子迷",
+      "url": "https://盒子迷.top/禁止贩卖",
+      "latency_ms": 550,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 46
     },
     {
-      "name": "优质",
-      "url": "https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json",
-      "latency_ms": 735,
+      "name": "真心",
+      "url": "https://www.252035.xyz/z/FongMi.json",
+      "latency_ms": 580,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 47
     },
     {
-      "name": "宝盒",
-      "url": "http://宝盒接口.top",
-      "latency_ms": 862,
+      "name": "教育",
+      "url": "http://box.nihaohezi.com/app/hzjy.json",
+      "latency_ms": 679,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 48
     },
     {
-      "name": "饭太硬",
-      "url": "http://www.饭太硬.net/tv",
-      "latency_ms": 863,
+      "name": "王二小",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "latency_ms": 746,
       "status_code": 200,
       "available": true,
       "line_no": 2,
       "rank": 49
     },
     {
-      "name": "环宇轩",
-      "url": "http://cnmb.cc.cd/jk/xnf.json",
-      "latency_ms": 909,
+      "name": "王二小",
+      "url": "https://9280.kstore.space/newwex.json",
+      "latency_ms": 749,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 50
     },
     {
-      "name": "少儿",
-      "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer",
-      "latency_ms": 922,
+      "name": "王二小",
+      "url": "https://9280.kstore.space/wex.json",
+      "latency_ms": 749,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 3,
       "rank": 51
     },
     {
-      "name": "牛二",
-      "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
-      "latency_ms": 993,
-      "status_code": 200,
-      "available": true,
-      "line_no": 5,
-      "rank": 52
-    },
-    {
-      "name": "教育",
-      "url": "https://jihulab.com/bhjk1/vip/-/raw/main/vip.json",
-      "latency_ms": 1019,
+      "name": "宝盒",
+      "url": "https://3043.kstore.space/bhvip/bh/bh2.json",
+      "latency_ms": 768,
       "status_code": 200,
       "available": true,
       "line_no": 2,
-      "rank": 53
+      "rank": 52
     },
     {
-      "name": "挺好",
-      "url": "https://ztha.top/TVBox/thdjk.json",
-      "latency_ms": 1203,
+      "name": "动漫城",
+      "url": "https://www.yingm.cc/dm/dm.json",
+      "latency_ms": 814,
       "status_code": 200,
       "available": true,
       "line_no": 1,
+      "rank": 53
+    },
+    {
+      "name": "饭太硬",
+      "url": "http://www.饭太硬.art/tv",
+      "latency_ms": 840,
+      "status_code": 200,
+      "available": true,
+      "line_no": 5,
       "rank": 54
     },
     {
       "name": "绿茶",
       "url": "http://550.3vcn.work/cbh.json",
-      "latency_ms": 1238,
+      "latency_ms": 912,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 55
     },
     {
-      "name": "金鹰",
-      "url": "http://550.3vcn.work/wdjyys.json",
-      "latency_ms": 1250,
+      "name": "牛二",
+      "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
+      "latency_ms": 918,
       "status_code": 200,
       "available": true,
-      "line_no": 1,
+      "line_no": 5,
       "rank": 56
     },
     {
-      "name": "肥猫",
-      "url": "http://肥猫.net/tv",
-      "latency_ms": 1264,
+      "name": "金鹰",
+      "url": "http://550.3vcn.work/wdjyys.json",
+      "latency_ms": 972,
       "status_code": 200,
       "available": true,
       "line_no": 1,
@@ -1128,17 +1128,17 @@
     },
     {
       "name": "肥猫",
-      "url": "http://肥猫.net",
-      "latency_ms": 1285,
+      "url": "http://hello.肥猫.net",
+      "latency_ms": 1112,
       "status_code": 200,
       "available": true,
-      "line_no": 3,
+      "line_no": 2,
       "rank": 58
     },
     {
-      "name": "小虎斑",
-      "url": "http://hb.小虎斑.site:25252/仅供测试",
-      "latency_ms": 1408,
+      "name": "宝盒",
+      "url": "http://宝盒接口.top",
+      "latency_ms": 1150,
       "status_code": 200,
       "available": true,
       "line_no": 1,
@@ -1146,44 +1146,44 @@
     },
     {
       "name": "挺好",
-      "url": "http://ztha.top/TVBox/GYCK.json",
-      "latency_ms": 2264,
-      "status_code": 200,
-      "available": true,
-      "line_no": 2,
-      "rank": 60
-    },
-    {
-      "name": "动漫城",
-      "url": "https://www.yingm.cc/dm/dm.json",
-      "latency_ms": 2495,
+      "url": "https://ztha.top/TVBox/thdjk.json",
+      "latency_ms": 1191,
       "status_code": 200,
       "available": true,
       "line_no": 1,
-      "rank": 61
+      "rank": 60
     },
     {
-      "name": "肥猫",
-      "url": "http://hello.肥猫.net",
-      "latency_ms": 2535,
+      "name": "挺好",
+      "url": "http://ztha.top/TVBox/GYCK.json",
+      "latency_ms": 1359,
       "status_code": 200,
       "available": true,
       "line_no": 2,
+      "rank": 61
+    },
+    {
+      "name": "茄子库",
+      "url": "https://700sjro44343.vicp.fun/eggp/qzku/tv.json",
+      "latency_ms": 2297,
+      "status_code": 200,
+      "available": true,
+      "line_no": 1,
       "rank": 62
     },
     {
-      "name": "音乐",
-      "url": "http://mzrjk.top/听歌",
-      "latency_ms": 3282,
+      "name": "小虎斑",
+      "url": "http://hb.小虎斑.site:25252/仅供测试",
+      "latency_ms": 2731,
       "status_code": 200,
       "available": true,
       "line_no": 1,
       "rank": 63
     },
     {
-      "name": "茄子库",
-      "url": "https://700sjro44343.vicp.fun/eggp/qzku/tv.json",
-      "latency_ms": 4649,
+      "name": "音乐",
+      "url": "http://mzrjk.top/听歌",
+      "latency_ms": 3233,
       "status_code": 200,
       "available": true,
       "line_no": 1,
