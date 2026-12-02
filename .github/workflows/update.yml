@@ -15,7 +15,7 @@ name: 影视仓配置自动更新
           - 恢复站源
         default: 不操作
       source_numbers:
-        description: "站源序号：1肥猫 | 2饭太硬 | 3王二小 | 4摸鱼儿 | 5嗷呜 | 6牛虎 | 7小马 | 8 4K小盒子 | 9潇洒；多个用逗号分隔"
+        description: "站源序号以 config/sources.json 当前顺序为准；多个用逗号分隔（如 1,3,5）"
         required: false
         type: string
   push:
@@ -52,6 +52,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: 显示当前站源序号
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cfg = json.loads(Path("config/sources.json").read_text(encoding="utf-8"))
+          print("\\n当前站源序号（以此文件为唯一依据）：")
+          for number, source in enumerate(cfg.get("sources", []), 1):
+              print(f"{number}. {source.get('name', '未命名')} | {source.get('id', '无ID')}")
+          PY
+
       - name: 执行站源停用或恢复
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_action != '不操作' }}
         env:
@@ -74,7 +85,7 @@ jobs:
         run: python scripts/update.py --rebuild
 
       - name: 抓取启用站源并生成聚合
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.source_action == 'disable') }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.source_action == '停用站源') }}
         run: python scripts/update.py
 
       - name: 应用各站源专属 JAR
