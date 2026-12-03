@@ -41,6 +41,8 @@ jobs:
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.WORKFLOW_TOKEN }}
 
       - name: 设置 Python 环境
         uses: actions/setup-python@v5
