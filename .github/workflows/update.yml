@@ -2,7 +2,7 @@ name: 影视仓配置自动更新
 
 "on":
   schedule:
-    - cron: "3 2,14 * * *"
+    - cron: "4 2,14 * * *"
   workflow_dispatch:
     inputs:
       source_action:
