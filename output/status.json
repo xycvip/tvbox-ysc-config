@@ -1,15 +1,20 @@
 {
-  "updated_at": "2026-12-05 05:49:27",
+  "updated_at": "2026-12-05 12:42:20",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
       "id": "feimao",
       "name": "肥猫",
-      "ok": false,
-      "used_url": null,
+      "ok": true,
+      "used_url": "http://hello.肥猫.net/",
       "error": null,
-      "source_urls": [],
-      "disabled": true
+      "source_urls": [
+        "http://hello.肥猫.net/",
+        "http://肥猫.net/",
+        "http://w.junce.dpdns.org/fm.gif"
+      ],
+      "jar_base_url": "http://hello.肥猫.net/",
+      "output_url": "http://hello.肥猫.net/"
     },
     {
       "id": "fantaiying",
@@ -124,7 +129,5 @@
       "output_url": "https://9877.kstore.space/sun.json"
     }
   ],
-  "disabled_ids": [
-    "feimao"
-  ]
+  "disabled_ids": []
 }

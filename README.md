@@ -21,11 +21,11 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 ## 一、源可用性状态
 
 <!-- STATUS_START -->
-> 🔄 最近更新：2026-12-05 05:49:27（北京时间） · 成功 **8/8** 个源
+> 🔄 最近更新：2026-12-05 12:42:20（北京时间） · 成功 **9/9** 个源
 
 | 配置源 | 更新状态 |
 | --- | --- |
-| 肥猫（停用） | — |
+| 肥猫 | ✅ 更新成功 |
 | 饭太硬 | ✅ 更新成功 |
 | 王二小 | ✅ 更新成功 |
 | 摸鱼儿 | ✅ 更新成功 |
@@ -38,6 +38,26 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 ### 源配置链接（每条地址单独检测，点击代码框右上角复制）
 
 > 可用性按 GitHub Actions 运行环境的 HTTP 检测结果判断；不同地区、运营商或客户端的访问结果可能不同。
+
+**肥猫**
+
+**地址 1：✅ 可用（HTTP 200）**
+
+```text
+http://hello.肥猫.net/
+```
+
+**地址 2：✅ 可用（HTTP 200）**
+
+```text
+http://肥猫.net/
+```
+
+**地址 3：✅ 可用（HTTP 200）**
+
+```text
+http://w.junce.dpdns.org/fm.gif
+```
 
 **饭太硬**
 
@@ -71,7 +91,7 @@ http://fty.888484.xyz/tv
 http://fty.333232.xyz/tv
 ```
 
-**地址 6：✅ 可用（HTTP 200）**
+**地址 6：❌ 不可用（HTTP 404）**
 
 ```text
 http://www.饭太硬.art/tv
@@ -169,7 +189,7 @@ http://itv666.cc/aowu/config.webp
 
 **宝盒**
 
-**配置地址：✅ 可用（HTTP 200）**
+**配置地址：❌ 不可用（请求超时）**
 
 ```text
 http://宝盒接口.top
@@ -231,19 +251,19 @@ tvbox-ysc-config/
 
 ### 多仓订阅
 
-**原始直链：可用（HTTP 200，139 ms）**
+**原始直链：可用（HTTP 200，70 ms） 🏁 当前最快**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，211 ms）**
+**gh-proxy.com：可用（HTTP 200，120 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，60 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，176 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json
@@ -251,39 +271,59 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 单仓聚合
 
-**原始直链：可用（HTTP 200，194 ms）**
+**原始直链：可用（HTTP 200，101 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，217 ms）**
+**gh-proxy.com：可用（HTTP 200，89 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，72 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，179 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json
 ```
 
+### 线路 · 肥猫
+
+**原始直链：不可用（HTTP 404，56 ms）**
+
+```text
+https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json
+```
+
+**gh-proxy.com：不可用（HTTP 404，124 ms）**
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json
+```
+
+**gh-proxy.org：不可用（HTTP 404，239 ms）**
+
+```text
+https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json
+```
+
 ### 线路 · 饭太硬
 
-**原始直链：可用（HTTP 200，126 ms）**
+**原始直链：可用（HTTP 200，67 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，184 ms）**
+**gh-proxy.com：可用（HTTP 200，58 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，57 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，59 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json
@@ -291,19 +331,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 王二小
 
-**原始直链：可用（HTTP 200，152 ms）**
+**原始直链：可用（HTTP 200，74 ms） 🏁 当前最快**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/wangerxiao.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，170 ms）**
+**gh-proxy.com：可用（HTTP 200，84 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/wangerxiao.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，55 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，195 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/wangerxiao.json
@@ -311,19 +351,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 摸鱼儿
 
-**原始直链：可用（HTTP 200，132 ms）**
+**原始直链：可用（HTTP 200，99 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/moyuer.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，240 ms）**
+**gh-proxy.com：可用（HTTP 200，64 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/moyuer.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，68 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，69 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/moyuer.json
@@ -331,19 +371,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 嗷呜
 
-**原始直链：可用（HTTP 200，154 ms）**
+**原始直链：可用（HTTP 200，70 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/aowu.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，105 ms）**
+**gh-proxy.com：可用（HTTP 200，156 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/aowu.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，63 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，69 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/aowu.json
@@ -351,19 +391,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 宝盒
 
-**原始直链：可用（HTTP 200，142 ms）**
+**原始直链：可用（HTTP 200，87 ms） 🏁 当前最快**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/baohe.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，174 ms）**
+**gh-proxy.com：可用（HTTP 200，155 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/baohe.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，98 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，243 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/baohe.json
@@ -371,19 +411,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 小马
 
-**原始直链：可用（HTTP 200，132 ms） 🏁 当前最快**
+**原始直链：可用（HTTP 200，89 ms） 🏁 当前最快**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaoma.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，199 ms）**
+**gh-proxy.com：可用（HTTP 200，133 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaoma.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，195 ms）**
+**gh-proxy.org：可用（HTTP 200，246 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaoma.json
@@ -391,19 +431,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 莱妮丝
 
-**原始直链：可用（HTTP 200，147 ms）**
+**原始直链：可用（HTTP 200，72 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/lainisi.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，165 ms）**
+**gh-proxy.com：可用（HTTP 200，58 ms）**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/lainisi.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，96 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，55 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/lainisi.json
@@ -411,19 +451,19 @@ https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/m
 
 ### 线路 · 潇洒
 
-**原始直链：可用（HTTP 200，141 ms）**
+**原始直链：可用（HTTP 200，93 ms）**
 
 ```text
 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaosa.json
 ```
 
-**gh-proxy.com：可用（HTTP 200，192 ms）**
+**gh-proxy.com：可用（HTTP 200，67 ms） 🏁 当前最快**
 
 ```text
 https://gh-proxy.com/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaosa.json
 ```
 
-**gh-proxy.org：可用（HTTP 200，43 ms） 🏁 当前最快**
+**gh-proxy.org：可用（HTTP 200，225 ms）**
 
 ```text
 https://gh-proxy.org/https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/xiaosa.json
