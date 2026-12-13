@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 00:54:31",
+  "updated_at": "2026-12-13 23:55:55",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -84,13 +84,13 @@
       "id": "baohe",
       "name": "宝盒",
       "ok": true,
-      "used_url": "http://宝盒接口.top",
-      "error": null,
+      "used_url": "(缓存)",
+      "error": "(\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'Broken pipe'))",
       "source_urls": [
         "http://宝盒接口.top"
       ],
-      "jar_base_url": "http://宝盒接口.top",
-      "output_url": "http://宝盒接口.top"
+      "cached": true,
+      "jar_base_url": "http://宝盒接口.top"
     },
     {
       "id": "xiaoma",
