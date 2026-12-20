@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 02:37:15",
+  "updated_at": "2026-12-20 16:29:56",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -84,13 +84,13 @@
       "id": "baohe",
       "name": "宝盒",
       "ok": true,
-      "used_url": "http://宝盒接口.top",
-      "error": null,
+      "used_url": "(缓存)",
+      "error": "HTTPConnectionPool(host='xn--6orr3pi6g9uu.top', port=80): Read timed out. (read timeout=20)",
       "source_urls": [
         "http://宝盒接口.top"
       ],
-      "jar_base_url": "http://宝盒接口.top",
-      "output_url": "http://宝盒接口.top"
+      "cached": true,
+      "jar_base_url": "http://宝盒接口.top"
     },
     {
       "id": "xiaoma",
