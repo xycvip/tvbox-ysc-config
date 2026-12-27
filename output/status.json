@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 03:06:43",
+  "updated_at": "2026-12-27 17:22:28",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -120,13 +120,13 @@
       "id": "xiaosa",
       "name": "潇洒",
       "ok": true,
-      "used_url": "(缓存)",
-      "error": "HTTPSConnectionPool(host='9877.kstore.space', port=443): Read timed out. (read timeout=20)",
+      "used_url": "https://9877.kstore.space/sun.json",
+      "error": null,
       "source_urls": [
         "https://9877.kstore.space/sun.json"
       ],
-      "cached": true,
-      "jar_base_url": "https://9877.kstore.space/sun.json"
+      "jar_base_url": "https://9877.kstore.space/sun.json",
+      "output_url": "https://9877.kstore.space/sun.json"
     }
   ],
   "disabled_ids": []
