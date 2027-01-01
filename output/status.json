@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 05:05:17",
+  "updated_at": "2027-01-01 18:20:39",
   "repo": "xycvip/tvbox-ysc-config",
   "sources": [
     {
@@ -108,13 +108,13 @@
       "id": "lainisi",
       "name": "莱妮丝",
       "ok": true,
-      "used_url": "(缓存)",
-      "error": "522 Server Error: <none> for url: https://tv.xn--yhqu5zs87a.top/",
+      "used_url": "https://tv.菜妮丝.top",
+      "error": null,
       "source_urls": [
         "https://tv.菜妮丝.top"
       ],
-      "cached": true,
-      "jar_base_url": "https://tv.菜妮丝.top"
+      "jar_base_url": "https://tv.菜妮丝.top",
+      "output_url": "https://tv.菜妮丝.top"
     },
     {
       "id": "xiaosa",
